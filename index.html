@@ -1330,6 +1330,30 @@ document.getElementById("ticker").innerText="Today: "+days[idx]+" | Omenala Coll
 <img src="809655473_2168170644047666_3995855586229028579_n.jpg" alt="Omenala Logo" style="width:80px;height:80px;border-radius:50%;border:3px solid #D4A017;object-fit:cover;">
 </div> 
 <!-- END FOOTER --> 
-  <button id="omenala-top-btn" onclick="scrollToTop()" title="Back to Top" aria-label="Back to Top"
+<!-- OMENALA FLOATING BACK-TO-TOP BUTTON - FIXED -->
+<button id="omenala-top-btn" title="Back to Top" aria-label="Back to Top" style="display: none; position: fixed; bottom: 24px; right: 24px; z-index: 9998; background: #d4af37; color: #121212; border: 2px solid #121212; border-radius: 50%; width: 46px; height: 46px; font-size: 20px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.6); align-items: center; justify-content: center;">
+  ↑
+</button>
+
+<script>
+  function omenalaCheckTopBtn() {
+    var topBtn = document.getElementById("omenala-top-btn");
+    if (!topBtn) return;
+    var y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (y > 400) {
+      topBtn.style.display = "flex";
+    } else {
+      topBtn.style.display = "none";
+    }
+  }
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  window.addEventListener("scroll", omenalaCheckTopBtn, { passive: true });
+  window.addEventListener("load", omenalaCheckTopBtn);
+  document.getElementById("omenala-top-btn").addEventListener("click", scrollToTop);
+  // Check once on load, in case you are already scrolled down
+  setTimeout(omenalaCheckTopBtn, 500);
+</script>
 </body>
 </html>
