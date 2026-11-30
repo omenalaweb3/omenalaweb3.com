@@ -751,15 +751,30 @@ document.getElementById('igboResult').innerText = dict[w] || "Not in small dicti
       ngelenge: "🎼 NGELENGE: Cascading wooden xylophone notes."
     };
     status.textContent = descriptions[type];
-    if (type === "ikoro") { triggerTone(85, 55, "triangle", 0.6, 0.9, now); }
-    else if (type === "udu") { triggerTone(130, 65, "sine", 0.45, 0.9, now); }
-    else if (type === "oja") { triggerTone(880, 1046, "sine", 0.25, 0.4, now); triggerTone(1046, 784, "sine", 0.35, 0.4, now + 0.22); }
-    else if (type === "ekwe") { triggerTone(260, 220, "triangle", 0.25, 0.7, now); triggerTone(340, 300, "triangle", 0.25, 0.7, now + 0.18); }
-    else if (type === "ogene") { triggerTone(620, 615, "sine", 0.5, 0.6, now); triggerTone(930, 925, "sine", 0.4, 0.4, now + 0.2); }
-    else if (type === "igba") { triggerTone(180, 90, "sine", 0.35, 0.8, now); }
-    else if (type === "ichaka") { triggerNoise(0.2, now); }
-    else if (type === "ubo") { triggerTone(392, 390, "sine", 0.5, 0.5, now); triggerTone(523, 520, "sine", 0.5, 0.5, now + 0.15); }
-    else if (type === "ngelenge") { [523, 587, 659, 784].forEach((freq, i) => { triggerTone(freq, freq, "triangle", 0.3, 0.5, now + i * 0.12); }); }
+        if (type === "ikoro") {
+      triggerTone(110, 70, "triangle", 0.6, 0.9, now);
+      triggerTone(220, 180, "triangle", 0.4, 0.4, now);
+    } else if (type === "udu") {
+      triggerTone(150, 90, "sine", 0.45, 0.9, now);
+      triggerTone(300, 220, "sine", 0.3, 0.3, now);
+    } else if (type === "oja") {
+      triggerTone(880, 1046, "sine", 0.25, 0.4, now);
+      triggerTone(1046, 784, "sine", 0.35, 0.4, now + 0.22);
+    } else if (type === "ekwe") {
+      triggerTone(260, 220, "triangle", 0.25, 0.7, now);
+      triggerTone(340, 300, "triangle", 0.25, 0.7, now + 0.18);
+    } else if (type === "ogene") {
+      triggerTone(620, 615, "sine", 0.5, 0.6, now);
+      triggerTone(930, 925, "sine", 0.4, 0.4, now + 0.2);
+    } else if (type === "igba") {
+      triggerTone(200, 110, "sine", 0.35, 0.8, now);
+      triggerTone(400, 300, "triangle", 0.2, 0.3, now);
+    } else if (type === "ichaka") {
+      triggerNoise(0.2, now);
+    } else if (type === "ubo") {
+      triggerTone(392, 390, "sine", 0.5, 0.5, now);
+      triggerTone(523, 520, "sine", 0.5, 0.5, now + 0.15);
+    } else if (type === "ngelenge") {
   }
   function triggerTone(startFreq, endFreq, wave, duration, vol, startTime) {
     const osc = audioCtx.createOscillator();
