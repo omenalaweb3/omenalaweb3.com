@@ -35,7 +35,125 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
 </style>
 </head>
 <body>
+<!-- OMENALA STICKY TOP NAVIGATION BAR - FIXED -->
+<style>
+  html { scroll-behavior: smooth; }
+  #omenala-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    position: relative;
+    background: rgba(13, 13, 13, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #d4af37;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 10px 20px;
+  }
+  .omenala-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+  .omenala-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #d4af37;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+  }
+  .omenala-brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #d4af37;
+    object-fit: cover;
+  }
+  .omenala-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .omenala-nav-links a {
+    color: #f5f5f5;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .omenala-nav-links a:hover { color: #d4af37; }
+  .omenala-mint-cta {
+    background: #d4af37;
+    color: #121212 !important;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-weight: 700 !important;
+  }
+  .omenala-mint-cta:hover { background: #e5c158; }
+  .omenala-menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    font-size: 20px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  @media (max-width: 820px) {
+    .omenala-menu-toggle { display: block; }
+    .omenala-nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #121212;
+      border-bottom: 1px solid #d4af37;
+      padding: 15px 20px;
+      gap: 14px;
+      text-align: center;
+    }
+    .omenala-nav-links.active { display: flex; }
+  }
+</style>
 
+<nav id="omenala-navbar">
+  <div class="omenala-nav-inner">
+    <a href="#top" class="omenala-brand">
+      <img src="YOUR-LOGO-URL-HERE" alt="Omenala Logo">
+      <span>OMENALA</span>
+    </a>
+    <button class="omenala-menu-toggle" onclick="toggleOmenalaMenu()" aria-label="Toggle Menu">☰</button>
+    <ul class="omenala-nav-links" id="omenala-nav-menu">
+      <li><a href="#collections" onclick="closeOmenalaMenu()">🏛 Collections</a></li>
+      <li><a href="#omenala-quiz-container" onclick="closeOmenalaMenu()">🧠 Quiz</a></li>
+      <li><a href="#omenala-name-finder" onclick="closeOmenalaMenu()">🪪 Name Card</a></li>
+      <li><a href="#omenala-soundboard" onclick="closeOmenalaMenu()">🎶 Soundboard</a></li>
+      <li><a href="#omenala-obi-guestbook" onclick="closeOmenalaMenu()">🥥 Digital Obi</a></li>
+      <li><a href="#omenala-wallet-checker" onclick="closeOmenalaMenu()">🛡 Badge Checker</a></li>
+      <li><a href="#token-info" onclick="closeOmenalaMenu()">🪙 $OMENALA</a></li>
+      <li><a href="#collections" class="omenala-mint-cta" onclick="closeOmenalaMenu()">🔥 MINT (0.7 SOL)</a></li>
+    </ul>
+  </div>
+</nav>
+
+<script>
+  function toggleOmenalaMenu() {
+    document.getElementById("omenala-nav-menu").classList.toggle("active");
+  }
+  function closeOmenalaMenu() {
+    document.getElementById("omenala-nav-menu").classList.remove("active");
+  }
+</script>
 <header>
 <img src="809655473_2168170644047666_3995855586229028579_n.jpg" alt="Omenala Logo">
 <div><h1>OMENALA</h1><p>WEB3 • Igbo Culture on Solana</p></div>
