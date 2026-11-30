@@ -399,14 +399,146 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
 <div class="card"><b>9. Omenala ka ego</b><br><i>English: Culture is greater than money.</i><br>Meaning: Money finishes, culture remains. That's why we build $OMENALA.</div>
 <div class="card"><b>10. Mmụọ na-achị ihe niile</b><br><i>English: Spirit controls all things.</i><br>Meaning: Mmuo is head of all. Spirit is above market days, above elements.</div>
 
-<h3 style="text-align:center;margin-top:30px;">🔤 Small Igbo Translator</h3>
-<p style="text-align:center;">Type an Igbo word, tap Translate:</p>
-<div style="text-align:center;">
-<input id="igboInput" placeholder="Type e.g. Ofo, Ala, Mmuo, Eke" style="padding:12px;width:80%;max-width:400px;border-radius:10px;border:1px solid #D4A017;background:#111;color:#fff;">
-<br><br>
-<button onclick="translateIgbo()" style="background:#FFD700;color:#000;padding:12px 25px;border:none;border-radius:10px;font-weight:bold;">Translate</button>
-<p id="igboResult" style="margin-top:15px;font-weight:bold;"></p>
-</div>
+<!-- MERGED: WORD TRANSLATOR - 100 WORDS -->
+  <div id="omenala-translator" style="max-width: 680px; margin: 30px auto 0; background: #121212; border: 1px solid #d4af37; border-radius: 12px; padding: 25px; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif;">
+    <div style="text-align: center; margin-bottom: 18px;">
+      <span style="background: #d4af37; color: #121212; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase;">Asusu Igbo • Adages + Words • 100 Words</span>
+      <h2 style="color: #d4af37; margin: 10px 0 5px;">Igbo ↔ English Adage + Word Translator</h2>
+      <p style="color: #aaaaaa; font-size: 14px; margin: 0;">Type an Adage, Word or English meaning — e.g. Nnoo, Ijele, Igwe bu ike, Peace, Truth...</p>
+    </div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+      <input type="text" id="igbo-trans-input" placeholder="e.g., Nnoo, Kedu, Oji, Ijele, Igwe bu ike, Peace..." onkeyup="if(event.key==='Enter') translateIgboWord()" style="flex: 1; min-width: 200px; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #1e1e1e; color: #fff; font-size: 15px;">
+      <button onclick="translateIgboWord()" style="background: #d4af37; color: #121212; border: none; padding: 12px 22px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px;">Translate</button>
+    </div>
+    <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px;">
+      <button class="trans-chip" onclick="quickTranslate('Nnoo')">Nnoo</button>
+      <button class="trans-chip" onclick="quickTranslate('Kedu')">Kedu</button>
+      <button class="trans-chip" onclick="quickTranslate('Daalu')">Daalu</button>
+      <button class="trans-chip" onclick="quickTranslate('Igwe bu ike')">Igwe bu ike</button>
+      <button class="trans-chip" onclick="quickTranslate('Eziokwu')">Eziokwu</button>
+      <button class="trans-chip" onclick="quickTranslate('Udo')">Udo</button>
+      <button class="trans-chip" onclick="quickTranslate('Oji')">Oji</button>
+      <button class="trans-chip" onclick="quickTranslate('Ijele')">Ijele</button>
+      <button class="trans-chip" onclick="quickTranslate('Ikoro')">Ikoro</button>
+      <button class="trans-chip" onclick="quickTranslate('Eke')">Eke</button>
+    </div>
+    <div id="igbo-trans-result" style="background: #1a1a1a; border-left: 3px solid #d4af37; padding: 15px; border-radius: 8px; font-size: 15px; color: #f0e6d2; min-height: 24px;">
+      Type a word or adage above — 10 Adages on top + 100 Words inside.
+    </div>
+  </div>
+  <style>
+    .trans-chip { background: #1e1e1e; color: #d4af37; border: 1px solid #3a3a3a; padding: 5px 10px; border-radius: 15px; font-size: 12px; cursor: pointer; }
+    .trans-chip:hover { background: #d4af37; color: #121212; }
+  </style>
+  <script>
+    const omenalaDictionary = [
+      { igbo: "Omenala", english: "Culture, custom, law, and traditional way of life", note: "The constitution and moral code of Ndi Igbo." },
+      { igbo: "Nnoo", english: "Welcome", note: "Traditional warm greeting when receiving a guest." },
+      { igbo: "Ndewo", english: "Hello / Well done / Greetings", note: "Respectful general greeting used any time of day." },
+      { igbo: "Kedu", english: "How are you? / What is the matter?", note: "Often followed by 'Kedu ka i mere?'." },
+      { igbo: "O di mma", english: "It is good / I am fine", note: "Standard positive response to 'Kedu?'." },
+      { igbo: "Daalu / Imela", english: "Thank you / Well done", note: "Used to express deep gratitude." },
+      { igbo: "Biko", english: "Please", note: "Polite request marker." },
+      { igbo: "Udo", english: "Peace", note: "Used in blessings like 'Udo diri gi'." },
+      { igbo: "Eziokwu", english: "Truth", note: "Core pillar of Ofo na Ogu." },
+      { igbo: "Ofo", english: "Sacred staff of truth and authority", note: "Held by elders whose hands are clean." },
+      { igbo: "Ogu", english: "Innocence, moral uprightness, and peace", note: "Paired with Ofo as highest court." },
+      { igbo: "Oji", english: "Kola nut", note: "Symbol of welcome, prayer, hospitality, peace." },
+      { igbo: "Ala / Ani", english: "Mother Earth / Land", note: "Sacred earth deity, custodian of morality." },
+      { igbo: "Chukwu / Chineke", english: "Supreme God / God the Creator", note: "The Almighty Creator." },
+      { igbo: "Chi", english: "Personal spirit / Guardian destiny", note: "Every person has a Chi guiding their path." },
+      { igbo: "Mmuo", english: "Spirit", note: "Head of all elements; ancestors and Mmanwu." },
+      { igbo: "Mmanwu", english: "Masquerade / Ancestral spirit", note: "Spirits in cloth, wood, raffia, mirror." },
+      { igbo: "Igwe bu ike", english: "Unity is strength", note: "Classic proverb celebrating community." },
+      { igbo: "Omenala ka ego", english: "Culture is greater than money", note: "Money finishes, heritage endures." },
+      { igbo: "Aku rue ulo", english: "Wealth that reaches home", note: "True success uplifts your community." },
+      { igbo: "Egbe bere ugo bere", english: "Let the kite perch, let the eagle perch", note: "Peaceful coexistence and fairness." },
+      { igbo: "Ututu oma", english: "Good morning", note: "Morning greeting." },
+      { igbo: "Ehihie oma", english: "Good afternoon", note: "Afternoon greeting." },
+      { igbo: "Mgbede oma", english: "Good evening", note: "Evening greeting." },
+      { igbo: "Ka chi foo", english: "Good night (May day break well)", note: "Nighttime farewell blessing." },
+      { igbo: "Nwanne", english: "Brother / Sister / Kin", note: "Term of affection for fellow Igbo." },
+      { igbo: "Nna", english: "Father", note: "Also title of respect for elders." },
+      { igbo: "Nne", english: "Mother", note: "Also affectionate for women." },
+      { igbo: "Eze", english: "King / Traditional Ruler", note: "Custodian of tradition." },
+      { igbo: "Umuada", english: "Daughters of the lineage", note: "Peacemakers and protectors of family." },
+      { igbo: "Umunna", english: "Extended kindred / Patrilineal family", note: "Foundational unit of governance." },
+      { igbo: "Obi", english: "Heart / Ancestral reception hall", note: "Where guests are welcomed with Oji." },
+      { igbo: "Ego", english: "Money / Wealth", note: "Old forms: Ayoro, Okpogho." },
+      { igbo: "Mmiri", english: "Water", note: "Orie market day. Mmiri bu ndu — Water is life." },
+      { igbo: "Oku", english: "Fire / Light", note: "Eke market day and creation." },
+      { igbo: "Ikuku", english: "Air / Wind", note: "Nkwo market day and expansion." },
+      { igbo: "Amamihe", english: "Wisdom / Knowledge", note: "Passed down through elders and proverbs." },
+      { igbo: "Ihunanya", english: "Love", note: "Affection for family and community." },
+      { igbo: "Ndu", english: "Life", note: "Supreme in names like Ndubuisi." },
+      { igbo: "Udo diri gi", english: "Peace be with you", note: "Traditional parting blessing." },
+      { igbo: "Eke", english: "Fire — East — Head of Market Days", note: "Creation, energy, new business." },
+      { igbo: "Orie", english: "Water — West — Community", note: "Flow, peace, community, healing." },
+      { igbo: "Afo", english: "Earth — North — Wisdom", note: "Ala, wisdom, judgment, stability." },
+      { igbo: "Nkwo", english: "Air — South — Prosperity", note: "Movement, trade, prosperity." },
+      { igbo: "Ijele", english: "King of Masquerades", note: "Biggest, tallest Mmanwu. Series 5 #1." },
+      { igbo: "Ofiaezebenagu", english: "Masquerade of Community Dirty", note: "Community Dirty at Nkwo market, Umunevo, Ogui Nike. Series 5 #2." },
+      { igbo: "Izaga", english: "Stilt Watcher Masquerade", note: "Tall stilt masquerade. Series 5 #3." },
+      { igbo: "Agbogho Mmuo", english: "Maiden Spirit Masquerade", note: "Grace and purity. Series 5 #4." },
+      { igbo: "Ajofia", english: "Forest Masquerade", note: "Fierce forest spirit. Series 5 #5." },
+      { igbo: "Ekpe", english: "Iji Nike / Owo Masquerade", note: "Authority. Series 5 #6." },
+      { igbo: "Omebe", english: "Masquerade", note: "Series 5 #7." },
+      { igbo: "Eyagboku", english: "Nkanu / Udi Masquerade", note: "Series 5 #8." },
+      { igbo: "Enyi Mmuo", english: "Elephant Spirit / Elder Titan", note: "Series 5 #9." },
+      { igbo: "Mgbadike", english: "Time of the Brave", note: "Brave warrior masquerade. Series 5 #10." },
+      { igbo: "Ikoro", english: "Giant Slit Drum", note: "War drum, calls community. Series 4 #1." },
+      { igbo: "Udu", english: "Clay Pot Drum", note: "Hollow clay pot bass. Series 4 #2." },
+      { igbo: "Oja", english: "Talking Flute", note: "Flute that talks and praises. Series 4 #3." },
+      { igbo: "Ekwe", english: "Secret Slit Gong", note: "Wooden slit gong. Series 4 #4." },
+      { igbo: "Ogene", english: "Twin Iron Gong", note: "Twin bell. Series 4 #5." },
+      { igbo: "Igba", english: "Royal Drum", note: "Royal membrane drum. Series 4 #6." },
+      { igbo: "Ichaka", english: "Beaded Rattle / Shaker", note: "Gourd shaker. Series 4 #7." },
+      { igbo: "Ubo Aka", english: "Thumb Piano", note: "Plucked lamellae. Series 4 #8." },
+      { igbo: "Ngelenge", english: "Xylophone", note: "Wooden xylophone. Series 4 #9." },
+      { igbo: "Okpogho", english: "Iron Money — Old Money", note: "Series 3 #1." },
+      { igbo: "Ayoro", english: "Cowrie Money — Old Money", note: "Series 3 #2." },
+      { igbo: "Umumu", english: "Iron Needles Money — Old Money", note: "Series 3 #3." },
+      { igbo: "Okpurukpu", english: "Brass & Copper Rods — Old Money", note: "Series 3 #4." },
+      { igbo: "Nnu", english: "Salt — Old Money", note: "Salt was money. Series 3 #5." },
+      { igbo: "Igba Boyi", english: "Igbo Apprenticeship Model", note: "Learn under Oga 5-7 years, then settlement." },
+      { igbo: "Nwa Boyi", english: "Apprentice", note: "Learning under Oga." },
+      { igbo: "Oga", english: "Master / Boss / Teacher", note: "Trains and settles Nwa Boyi." },
+      { igbo: "Settlement Day", english: "Day of Settlement / Freedom", note: "Oga gives capital, goods, shop, blessings." },
+      { igbo: "Iri Ji", english: "New Yam Festival", note: "Eze breaks first yam, offers to Ala." },
+      { igbo: "Ofo na Ogu", english: "Truth and Justice / Innocence", note: "Highest court. Series 1." },
+      { igbo: "Onye ajuru aju anaghi aju onwe ya", english: "He who is rejected has not rejected himself", note: "Don't reject yourself." },
+      { igbo: "Ebe onye dara ka chi ya kwaturu ya", english: "Where a person falls, his chi pushed him", note: "Every fall has a lesson." },
+      { igbo: "Onye kwe chi ya ekwe", english: "When a person agrees, his chi agrees", note: "If you believe, your spirit supports you." },
+      { igbo: "Nwata kwuo eziokwu", english: "A child who speaks truth is saved", note: "Truth saves you." },
+      { igbo: "Ala anaghi aju onye na-aga nihu", english: "Earth does not reject one who moves forward", note: "Keep moving." },
+      { igbo: "Mmuo na-achi ihe niile", english: "Spirit controls all things", note: "Mmuo is head of all." },
+      { igbo: "Nwoke", english: "Man / Male", note: "Adult male." },
+      { igbo: "Nwanyi", english: "Woman / Female", note: "Adult female." },
+      { igbo: "Nwa", english: "Child", note: "Son or daughter." },
+      { igbo: "Ada", english: "First Daughter", note: "Adaeze means King's daughter." },
+      { igbo: "Okpara", english: "First Son", note: "Inherits father's Ofo." },
+      { igbo: "Jisie ike", english: "Keep strong / Well done", note: "Encouragement." },
+      { igbo: "Naba", english: "Welcome / Come in", note: "Invitation to enter." },
+      { igbo: "Ije oma", english: "Safe journey", note: "Blessing for travellers." },
+      { igbo: "Ka emesia", english: "See you later", note: "Farewell." },
+      { igbo: "Ezigbo", english: "Good / Genuine / Real", note: "Ezigbo mmadu = good person." },
+      { igbo: "Oma", english: "Good / Beautiful", note: "Chiamaka = God is beautiful." },
+      { igbo: "Ojoo", english: "Bad / Evil", note: "Opposite of Oma." },
+      { igbo: "Ike", english: "Strength / Power", note: "Igwe bu ike = unity is strength." }
+    ];
+    function quickTranslate(word) { document.getElementById("igbo-trans-input").value = word; translateIgboWord(); }
+    function translateIgboWord() {
+      const query = document.getElementById("igbo-trans-input").value.trim().toLowerCase();
+      const resBox = document.getElementById("igbo-trans-result");
+      if (!query) { resBox.innerHTML = "Please type an Igbo or English word first."; return; }
+      const matches = omenalaDictionary.filter(item => item.igbo.toLowerCase().includes(query) || item.english.toLowerCase().includes(query));
+      if (matches.length > 0) {
+        resBox.innerHTML = matches.map(m => `<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #2b2b2b;"><strong style="color:#d4af37;font-size:17px;">${m.igbo}</strong> → <strong style="color:#ffffff;">${m.english}</strong><div style="font-size:13px;color:#bbbbbb;margin-top:4px;">💡 ${m.note}</div></div>`).join("");
+      } else {
+        resBox.innerHTML = `No exact match found for "<strong>${query}</strong>" yet. Try Nnoo, Kedu, Ofo, Oji, Ijele, Ikoro, Eke, Peace, Truth, Wisdom.`;
+      }
+    }
+  </script>
 </section>
 <script>
 function translateIgbo(){
