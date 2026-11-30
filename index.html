@@ -252,6 +252,137 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
   <a href="https://launchmynft.io/sol/24995" target="_blank" style="display:inline-block;background:#C9A227;color:#121212;text-decoration:none;padding:14px 28px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:10px;">🔥 MINT SERIES 5 NOW — 0.7 SOL</a>
 </section>
 <!-- END SERIES 5 -->
+  <!-- OMENALA FILTERABLE & COLLAPSIBLE ARTICLES HUB - ADJUSTED -->
+<div id="omenala-articles-hub" style="max-width: 800px; margin: 40px auto; padding: 20px; background: #121212; border: 1px solid #d4af37; border-radius: 12px; font-family: system-ui, -apple-system, sans-serif; color: #f5f5f5;">
+  <div style="text-align: center; margin-bottom: 20px;">
+    <span style="background: #d4af37; color: #121212; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase;">Omenala Library</span>
+    <h2 style="color: #d4af37; margin: 10px 0 5px;">Igbo Heritage & Web3 Guides</h2>
+    <p style="color: #aaaaaa; font-size: 14px; margin: 0;">Filter by topic and tap any title to read the summary. Full article is below.</p>
+  </div>
+
+  <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;">
+    <button class="omenala-filter-btn active" onclick="filterArticles('all', this)">All Articles</button>
+    <button class="omenala-filter-btn" onclick="filterArticles('culture', this)">🏛 Culture & Law</button>
+    <button class="omenala-filter-btn" onclick="filterArticles('market', this)">🔥 Market Days</button>
+    <button class="omenala-filter-btn" onclick="filterArticles('web3', this)">🛡 Web3 & Safety</button>
+  </div>
+
+  <div id="articles-accordion" style="display: flex; flex-direction: column; gap: 10px;">
+
+    <details class="omenala-article-item" data-category="culture">
+      <summary>📖 What is Omenala? Igbo Culture, Laws and Values Explained</summary>
+      <div class="article-body">
+        <p>Omenala is the Igbo word for culture, custom, law, and way of life. It guided marriage, land, market days, masquerades, and how strangers were welcomed. Ofo na Ogu falls under Omenala. Omenala is the House.</p>
+        <p style="color:#d4af37;font-size:13px;margin-top:10px;">👇 Scroll down to read the full article below.</p>
+      </div>
+    </details>
+
+    <details class="omenala-article-item" data-category="culture">
+      <summary>⚖️ Ofo na Ogu: The Igbo Symbol of Truth and Justice</summary>
+      <div class="article-body">
+        <p>When an Igbo man holds Ofo, he is holding truth. Ofo is a short wooden staff cut from the Ofo tree, and Ogu is the binding rope of peace and innocence. Together, Ofo na Ogu is the highest court of truth and justice in Igboland.</p>
+        <p style="color:#d4af37;font-size:13px;margin-top:10px;">👇 Scroll down to read the full article below.</p>
+      </div>
+    </details>
+
+    <details class="omenala-article-item" data-category="culture">
+      <summary>🎭 What is Mmanwu? The Spirits Behind Igbo Masquerades</summary>
+      <div class="article-body">
+        <p>Mmanwu are not costumes — they are spirits in cloth, wood, raffia, and mirror. Each Mmanwu belongs to a community, from <strong>Ijele</strong> (King of Masquerades) to <strong>Ofiaezebenagu</strong> of Community Dirty, Umunevo, Ogui Nike.</p>
+        <p style="color:#d4af37;font-size:13px;margin-top:10px;">👇 Scroll down to read the full article below.</p>
+      </div>
+    </details>
+
+    <details class="omenala-article-item" data-category="culture">
+      <summary>🤝 Igbo Apprenticeship Model (Igba Boyi): How Ndi Igbo Build Wealth</summary>
+      <div class="article-body">
+        <p>An apprentice (Nwa Boyi) learns trade, discipline, and trust under an Oga for 5 to 7 years before Settlement Day — receiving capital, goods, and blessings to start their own business.</p>
+        <p style="color:#d4af37;font-size:13px;margin-top:10px;">👇 Scroll down to read the full article below.</p>
+      </div>
+    </details>
+
+    <details class="omenala-article-item" data-category="culture">
+      <summary>🗣️ 10 Proverbs of Ndi Igbo — Wisdom in One Line</summary>
+      <div class="article-body">
+        <p>Onye ajuru aju anaghi aju onwe ya — He who is rejected by others has not rejected himself. Proverbs are the palm oil with which words are eaten. Each proverb is a whole lesson.</p>
+        <p style="color:#d4af37;font-size:13px;margin-top:10px;">👇 Scroll down to read the full article below.</p>
+      </div>
+    </details>
+
+    <details class="omenala-article-item" data-category="market">
+      <summary>🔥 Eke (Fire — East): Creation & New Beginnings</summary>
+      <div class="article-body">
+        <p>Eke is the spark that started the world. It is the day to launch a business, plant, and build. Balance excess fire with Orie (Water).</p>
+        <p style="color:#d4af37;font-size:13px;margin-top:10px;">👇 Scroll down to read the full article below.</p>
+      </div>
+    </details>
+
+    <details class="omenala-article-item" data-category="market">
+      <summary>💧 Orie (Water — West): Community & Healing</summary>
+      <div class="article-body">
+        <p>Orie is the day people gather, trade, and make peace. Water flows around obstacles. Balance excess water with Afo (Earth).</p>
+        <p style="color:#d4af37;font-size:13px;margin-top:10px;">👇 Scroll down to read the full article below.</p>
+      </div>
+    </details>
+
+    <details class="omenala-article-item" data-category="market">
+      <summary>🌍 Afo (Earth — North): Wisdom & Truth</summary>
+      <div class="article-body">
+        <p>Afo belongs to Ala, Mother Earth. It is the day elders sit on Ikpe (Judgment Seat) to uphold truth. Balance excess earth with Nkwo (Air).</p>
+        <p style="color:#d4af37;font-size:13px;margin-top:10px;">👇 Scroll down to read the full article below.</p>
+      </div>
+    </details>
+
+    <details class="omenala-article-item" data-category="market">
+      <summary>🌬 Nkwo (Air — South): Prosperity & Expansion</summary>
+      <div class="article-body">
+        <p>Nkwo is the day of movement, travel, and business expansion. Air carries seeds far. Balance excess air with Eke (Fire).</p>
+        <p style="color:#d4af37;font-size:13px;margin-top:10px;">👇 Scroll down to read the full article below.</p>
+      </div>
+    </details>
+
+    <details class="omenala-article-item" data-category="web3">
+      <summary>🪙 How to Buy Omenala NFT & $OMENALA Safely</summary>
+      <div class="article-body">
+        <p>Use Phantom Wallet, keep a small amount of SOL for gas, and always verify the official contract address on pump.fun: <code>AR4enFoN6aaCdrhAkA1gL7kWXckRhbPFPpRmk89xpump</code>. Never share your 12-word seed phrase.</p>
+        <p style="color:#d4af37;font-size:13px;margin-top:10px;">👇 Scroll down to read the full article below.</p>
+      </div>
+    </details>
+
+    <details class="omenala-article-item" data-category="web3">
+      <summary>🚨 How to Spot a Crypto Scam</summary>
+      <div class="article-body">
+        <p>Scammers DM first, ask for seed phrase, promise double your money. Real Omenala: Only omenalaweb3.com, only @omenalacrypto, only WhatsApp +234 806 927 7702. If it is not that, it is fake.</p>
+        <p style="color:#d4af37;font-size:13px;margin-top:10px;">👇 Scroll down to read the full article below.</p>
+      </div>
+    </details>
+
+  </div>
+</div>
+
+<style>
+  .omenala-filter-btn { background: #1e1e1e; color: #f5f5f5; border: 1px solid #444; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+  .omenala-filter-btn:hover, .omenala-filter-btn.active { background: #d4af37; color: #121212; border-color: #d4af37; }
+  .omenala-article-item { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; overflow: hidden; }
+  .omenala-article-item summary { padding: 14px 16px; font-weight: 700; font-size: 15px; color: #d4af37; cursor: pointer; list-style: none; }
+  .omenala-article-item summary::-webkit-details-marker { display: none; }
+  .omenala-article-item[open] summary { border-bottom: 1px solid #2c2c2c; background: #221d12; }
+  .article-body { padding: 15px 16px; font-size: 14px; line-height: 1.6; color: #e0e0e0; }
+</style>
+
+<script>
+  function filterArticles(category, clickedBtn) {
+    document.querySelectorAll(".omenala-filter-btn").forEach(btn => btn.classList.remove("active"));
+    clickedBtn.classList.add("active");
+    document.querySelectorAll(".omenala-article-item").forEach(item => {
+      if (category === "all" || item.getAttribute("data-category") === category) {
+        item.style.display = "block";
+      } else {
+        item.style.display = "none";
+      }
+    });
+  }
+</script>
 <!-- OMENALA ADAGES + TRANSLATOR -->
 <section style="padding:30px 15px;max-width:900px;margin:auto;">
 <h2 style="text-align:center;">🗣️ Igbo Adages — Omenala Proverbs</h2>
