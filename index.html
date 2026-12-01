@@ -605,6 +605,98 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
     window.open(url, "_blank");
   }
 </script>
+  <!-- 2. OMENALA BILINGUAL "EKELE" GREETING BUILDER -->
+<div id="omenala-ekele-builder" style="max-width: 680px; margin: 30px auto; background: #121212; border: 1px solid #d4af37; border-radius: 12px; padding: 25px; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif;">
+  <div style="text-align: center; margin-bottom: 18px;">
+    <span style="background: #d4af37; color: #121212; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase;">Ekele • Daily Greetings</span>
+    <h2 style="color: #d4af37; margin: 10px 0 5px;">Igbo Greeting & Market Day Builder</h2>
+    <p style="color: #aaaaaa; font-size: 14px; margin: 0;">Generate proper Igbo greetings for elders, family, and friends.</p>
+  </div>
+
+  <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;">
+    <select id="ekele-time" onchange="generateEkele()" style="flex: 1; min-width: 180px; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #1e1e1e; color: #fff; font-size: 14px;">
+      <option value="morning">🌅 Morning (Ụtụtụ)</option>
+      <option value="afternoon">☀️ Afternoon (Ehihie)</option>
+      <option value="evening">🌇 Evening (Mgbede)</option>
+      <option value="night">🌙 Night (Abalị)</option>
+    </select>
+
+    <select id="ekele-day" onchange="generateEkele()" style="flex: 1; min-width: 180px; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #1e1e1e; color: #fff; font-size: 14px;">
+      <option value="Eke">🔥 Eke (Fire • Creation)</option>
+      <option value="Orie">💧 Orie (Water • Peace)</option>
+      <option value="Afo">🌍 Afọ (Earth • Wisdom)</option>
+      <option value="Nkwo">🌬 Nkwọ (Air • Prosperity)</option>
+    </select>
+  </div>
+
+  <div style="background: #1a1a1a; border-left: 3px solid #d4af37; padding: 16px; border-radius: 8px; margin-bottom: 14px;">
+    <div id="ekele-igbo" style="font-size: 19px; font-weight: bold; color: #ffffff; margin-bottom: 6px;"></div>
+    <div id="ekele-phonetic" style="font-size: 13px; color: #d4af37; margin-bottom: 6px;"></div>
+    <div id="ekele-english" style="font-size: 14px; color: #cccccc; font-style: italic;"></div>
+  </div>
+
+  <button onclick="copyEkeleText()" id="copy-ekele-btn" style="width: 100%; background: #d4af37; color: #121212; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px;">📋 Copy Greeting for WhatsApp / X</button>
+</div>
+
+<script>
+  function generateEkele() {
+    const time = document.getElementById("ekele-time").value;
+    const day = document.getElementById("ekele-day").value;
+
+    const timeMap = {
+      morning: { igbo: "Ụtụtụ ọma, nwanne m!", phon: "Oo-too-too oh-mah, nwah-nneh m!", eng: "Good morning, my kin!" },
+      afternoon: { igbo: "Ehihie ọma! Ndewo.", phon: "Eh-hee-hyeh oh-mah! N-deh-woh.", eng: "Good afternoon! Greetings." },
+      evening: { igbo: "Mgbede ọma! Kedu ka ị mere?", phon: "M-gbeh-deh oh-mah! Keh-doo kah ee meh-reh?", eng: "Good evening! How are you doing?" },
+      night: { igbo: "Ka chi foo! Udo diri gị.", phon: "Kah chee foh! Oo-doh dee-ree gee.", eng: "Good night! May peace be with you." }
+    };
+
+    const dayBlessings = {
+      Eke: { igbo: "Eke ọma ga-emepere gị ụzọ ọhụrụ.", eng: "May a good Eke day open new paths of creation for you." },
+      Orie: { igbo: "Orie ọma ga-ewetara gị udo na ọṅụ.", eng: "May a good Orie day bring you peace and joy." },
+      Afo: { igbo: "Afọ ọma ga-enye gị amamihe na eziokwu.", eng: "May a good Afọ day grant you wisdom and truth." },
+      Nkwo: { igbo: "Nkwọ ọma ga-eme ka ahịa gị gaa nke ọma.", eng: "May a good Nkwọ day prosper your trade and travels." }
+    };
+
+    const t = timeMap[time];
+    const d = dayBlessings[day];
+
+    document.getElementById("ekele-igbo").textContent = `${t.igbo} ${d.igbo}`;
+    document.getElementById("ekele-phonetic").textContent = `Pronunciation: ${t.phon}`;
+    document.getElementById("ekele-english").textContent = `English: "${t.eng} ${d.eng}"`;
+  }
+
+  function copyEkeleText() {
+    const igbo = document.getElementById("ekele-igbo").textContent;
+    const eng = document.getElementById("ekele-english").textContent;
+    const fullText = `${igbo}\n${eng}\n— Sent via omenalaweb3.com`;
+    const btn = document.getElementById("copy-ekele-btn");
+    // Try modern clipboard first, fallback to old method for phones
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(fullText).then(() => {
+        btn.textContent = "✅ Copied! Paste in WhatsApp or X";
+        setTimeout(() => { btn.textContent = "📋 Copy Greeting for WhatsApp / X"; }, 2500);
+      }).catch(() => { fallbackCopyEkele(fullText); });
+    } else {
+      fallbackCopyEkele(fullText);
+    }
+  }
+
+  function fallbackCopyEkele(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch(e) {}
+    document.body.removeChild(ta);
+    const btn = document.getElementById("copy-ekele-btn");
+    btn.textContent = "✅ Copied! Paste in WhatsApp or X";
+    setTimeout(() => { btn.textContent = "📋 Copy Greeting for WhatsApp / X"; }, 2500);
+  }
+
+  generateEkele();
+</script>
 <script>
 function translateIgbo(){
 var w = document.getElementById('igboInput').value.toLowerCase().trim();
