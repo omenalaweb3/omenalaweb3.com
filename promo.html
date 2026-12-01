@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omenala Web3 Promo Flyer Generator</title>
+<meta name="description" content="Create your Omenala Web3 promo flyer for WhatsApp and X. Igbo Culture on Solana. Series 1-5 NFTs at 0.7 SOL.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  body { margin:0; background:#0d0d0d; }
+  a { color:#d4af37; }
+</style>
+</head>
+<body>
+
+<div style="text-align: center; font-family: system-ui, sans-serif; background: #0d0d0d; color: #fff; padding: 30px;">
+  <p style="margin:0 0 12px;"><a href="index.html" style="text-decoration:none;">← Back to Omenala Web3 Home</a></p>
+  <h2 style="color: #d4af37;">Omenala Web3 Promo Flyer Generator</h2>
+  <p style="color:#aaaaaa;font-size:14px;max-width:600px;margin:0 auto 18px;">Make your own Omenala flyer for WhatsApp and X. Tap Download, then share it. Omenala is Igbo culture, law, and tradition on Solana — Series 1-5 NFTs, Name Card, Soundboard, Quiz, Translator, and Digital Obi.</p>
+  <canvas id="promoCanvas" width="800" height="800" style="max-width: 100%; border: 2px solid #d4af37; border-radius: 12px;"></canvas>
+  <br><br>
+  <button onclick="downloadFlyer()" style="background: #d4af37; color: #121212; border: none; padding: 14px 28px; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer;">⬇ Download WhatsApp / X Promo Flyer</button>
+  <p style="color:#aaaaaa;font-size:13px;margin-top:16px;">$OMENALA • @omenalacrypto • t.me/Omenalasol • omenalaweb3.com</p>
+</div>
+
+<script>
+  window.onload = function() {
+    const c = document.getElementById("promoCanvas");
+    const ctx = c.getContext("2d");
+
+    const bg = ctx.createLinearGradient(0, 0, 800, 800);
+    bg.addColorStop(0, "#0f0f0f");
+    bg.addColorStop(0.5, "#1f180b");
+    bg.addColorStop(1, "#0a0a0a");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 800, 800);
+
+    ctx.strokeStyle = "#d4af37";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(25, 25, 750, 750);
+
+    ctx.fillStyle = "#d4af37";
+    ctx.font = "bold 22px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("IGBO CULTURE • ON SOLANA • FOREVER", 400, 95);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 64px Georgia, serif";
+    ctx.fillText("OMENALA WEB3", 400, 185);
+
+    ctx.fillStyle = "#d4af37";
+    ctx.font = "italic 26px Georgia, serif";
+    ctx.fillText("Ofo na Ogu — Truth, Justice & Heritage", 400, 235);
+
+    const features = [
+      "Series 1-5 Heritage NFTs (0.7 SOL)",
+      "Igbo Name & Destiny Card Generator",
+      "Traditional Musical Instruments Soundboard",
+      "Otu Igbo Age Grade Culture Quiz",
+      "100-Word Igbo Cultural Translator",
+      "The Digital Obi Village Square Wall"
+    ];
+
+    ctx.fillStyle = "#f5f5f5";
+    ctx.font = "24px system-ui, sans-serif";
+    features.forEach((item, idx) => {
+      ctx.fillText(item, 400, 325 + idx * 52);
+    });
+
+    ctx.fillStyle = "#d4af37";
+    ctx.fillRect(150, 655, 500, 58);
+    ctx.fillStyle = "#121212";
+    ctx.font = "bold 26px system-ui, sans-serif";
+    ctx.fillText("VISIT: OMENALAWEB3.COM", 400, 693);
+
+    ctx.fillStyle = "#aaaaaa";
+    ctx.font = "18px system-ui, sans-serif";
+    ctx.fillText("$OMENALA • @omenalacrypto • t.me/Omenalasol", 400, 750);
+  };
+
+  function downloadFlyer() {
+    const link = document.createElement("a");
+    link.download = "omenala-web3-promo.png";
+    link.href = document.getElementById("promoCanvas").toDataURL("image/png");
+    link.click();
+  }
+</script>
+
+</body>
+</html>
