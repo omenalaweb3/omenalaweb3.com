@@ -805,6 +805,114 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
 
   renderIlu();
 </script>
+  <!-- 4. OMENALA "EGO MGBE OCHIE" PRE-COLONIAL CURRENCY STORY GAME -->
+<div id="omenala-old-money-game" style="max-width: 680px; margin: 30px auto; background: #121212; border: 1px solid #d4af37; border-radius: 12px; padding: 25px; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif;">
+  <div style="text-align: center; margin-bottom: 18px;">
+    <span style="background: #d4af37; color: #121212; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase;">Series 3 • Ego Mgbe Ochie</span>
+    <h2 style="color: #d4af37; margin: 10px 0 5px;">Igbo Old Money Market Game</h2>
+    <p style="color: #aaaaaa; font-size: 14px; margin: 0;">Trade at Nkwo Market using authentic pre-colonial Igbo currencies.</p>
+  </div>
+
+  <div style="background: #1a1a1a; padding: 18px; border-radius: 10px; border: 1px solid #333; margin-bottom: 15px;">
+    <div id="market-progress" style="font-size: 12px; color: #d4af37; margin-bottom: 8px;">Trade 1 of 5</div>
+    <p id="market-igbo-line" style="font-size: 18px; font-weight: bold; color: #ffffff; margin: 0 0 8px;"></p>
+    <p id="market-eng-line" style="font-size: 14px; color: #d4af37; font-style: italic; margin: 0;"></p>
+  </div>
+
+  <div id="market-options" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;"></div>
+  <div id="market-feedback" style="display: none; margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 14px;"></div>
+  <button id="market-next-btn" onclick="nextMarketScenario()" style="display: none; margin-top: 12px; width: 100%; background: #d4af37; color: #121212; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer;">Next Market Trade →</button>
+</div>
+
+<script>
+  const marketScenarios = [
+    {
+      igbo: "Onye ahịa: \"Nnọọ n'ahịa Nkwọ! Chọrọ ịzụ ji ọhụrụ? Nye m ego ayọrọ.\"",
+      eng: "Trader: \"Welcome to Nkwo Market! Want to buy new yam? Pay me in cowrie shells.\"",
+      choices: [
+        { label: "🐚 Ayọrọ (Cowrie Shells)", correct: true, msg: "Daalu! Ayọrọ (cowrie shells) were widely used across Igboland for everyday market trade." },
+        { label: "🧂 Nnu (Salt Blocks)", correct: false, msg: "Not quite — Nnu (Salt) was reserved as high-value wealth, while Ayọrọ bought food items." },
+        { label: "🪡 Umumu (Iron Needles)", correct: false, msg: "Umumu were tiny iron needle currencies; the trader specifically asked for Ayọrọ (cowries)." }
+      ]
+    },
+    {
+      igbo: "Onye ahịa: \"Nke a bụ akwa eze. Nye m ego igwe na ọla kọpa (brass & copper rods).\"",
+      eng: "Trader: \"This is royal cloth. Pay me in brass and copper rods.\"",
+      choices: [
+        { label: "🪙 Okpurukpu (Brass & Copper Rods)", correct: true, msg: "Eziokwu! Okpurukpu (brass and copper rods) represented major pre-colonial wealth and prestige." },
+        { label: "🐚 Ayọrọ (Cowrie Shells)", correct: false, msg: "Ayọrọ are cowries — for royal cloth, the merchant requested Okpurukpu (brass & copper rods)." },
+        { label: "⚙️ Okpogho (Iron Currency)", correct: false, msg: "Okpogho refers to iron money, whereas Okpurukpu are the brass and copper rods." }
+      ]
+    },
+    {
+      igbo: "Onye ahịa: \"Ị chọrọ obere ngwa ahịa? Nye m obere ntụtụ igwe.\"",
+      eng: "Trader: \"Do you want small market goods? Pay me with tiny iron needles.\"",
+      choices: [
+        { label: "🪡 Umumu (Iron Needles)", correct: true, msg: "Well done! Umumu were tiny arrow-shaped iron needle currencies used for micro-transactions." },
+        { label: "🧂 Nnu (Salt)", correct: false, msg: "Nnu is salt — tiny iron needles are called Umumu in Series 3." },
+        { label: "🪙 Okpurukpu (Brass Rods)", correct: false, msg: "Okpurukpu are heavy brass rods, not tiny iron needles (Umumu)." }
+      ]
+    },
+    {
+      igbo: "Onye ahịa: \"Nye m ego igwe siri ike maka ala na ụlọ.\"",
+      eng: "Trader: \"Pay me strong iron money for land and house.\"",
+      choices: [
+        { label: "⚙️ Okpogho (Iron Currency)", correct: true, msg: "Eziokwu! Okpogho (iron currency) was strong iron money used for land, houses, and big trades." },
+        { label: "🐚 Ayọrọ (Cowrie Shells)", correct: false, msg: "Ayọrọ are cowries for food — for land, the trader asked for Okpogho (iron)." },
+        { label: "🪡 Umumu (Iron Needles)", correct: false, msg: "Umumu are tiny needles for small goods — land needs Okpogho (iron)." }
+      ]
+    },
+    {
+      igbo: "Onye ahịa: \"Nnu dị oke ọnụ. Nye m nnu maka akụ na ụba.\"",
+      eng: "Trader: \"Salt is very precious. Pay me salt for wealth.\"",
+      choices: [
+        { label: "🧂 Nnu (Salt Blocks)", correct: true, msg: "Daalu! Nnu (salt) was precious wealth — salt blocks were money, preserved food, and sealed deals." },
+        { label: "🐚 Ayọrọ (Cowrie Shells)", correct: false, msg: "Ayọrọ are cowries — this trader asked for Nnu (salt), the precious wealth." },
+        { label: "🪙 Okpurukpu (Brass Rods)", correct: false, msg: "Okpurukpu are brass rods — salt wealth is Nnu in Series 3." }
+      ]
+    }
+  ];
+
+  let mIdx = 0;
+
+  function loadMarketScenario() {
+    const s = marketScenarios[mIdx];
+    document.getElementById("market-progress").textContent = `Trade ${mIdx + 1} of ${marketScenarios.length}`;
+    document.getElementById("market-igbo-line").textContent = s.igbo;
+    document.getElementById("market-eng-line").textContent = s.eng;
+    document.getElementById("market-feedback").style.display = "none";
+    const nextBtn = document.getElementById("market-next-btn");
+    nextBtn.style.display = "none";
+    nextBtn.textContent = mIdx === marketScenarios.length - 1 ? "🔄 Restart Market" : "Next Market Trade →";
+
+    const optDiv = document.getElementById("market-options");
+    optDiv.innerHTML = "";
+    s.choices.forEach(c => {
+      const btn = document.createElement("button");
+      btn.textContent = c.label;
+      btn.style.cssText = "background: #1e1e1e; color: #fff; border: 1px solid #d4af37; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px;";
+      btn.onclick = () => {
+        // Lock all buttons after first answer
+        const allBtns = optDiv.querySelectorAll("button");
+        allBtns.forEach(b => b.disabled = true);
+        const fb = document.getElementById("market-feedback");
+        fb.style.background = c.correct ? "#1b4332" : "#3d0814";
+        fb.style.color = c.correct ? "#d8f3dc" : "#ffccd5";
+        fb.textContent = (c.correct ? "✅ " : "❌ ") + c.msg;
+        fb.style.display = "block";
+        document.getElementById("market-next-btn").style.display = "block";
+      };
+      optDiv.appendChild(btn);
+    });
+  }
+
+  function nextMarketScenario() {
+    mIdx = (mIdx + 1) % marketScenarios.length;
+    loadMarketScenario();
+  }
+
+  loadMarketScenario();
+</script>
 <script>
 function translateIgbo(){
 var w = document.getElementById('igboInput').value.toLowerCase().trim();
