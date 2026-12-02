@@ -83,6 +83,107 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
     document.getElementById("omenala-nav-menu").classList.remove("omenala-open");
   }
 </script>
+  <!-- 2. INTERACTIVE FULL-MONTH IGBO MARKET DAY CALENDAR -->
+<div id="omenala-calendar-widget" style="max-width: 720px; margin: 30px auto; background: #121212; border: 1px solid #d4af37; border-radius: 12px; padding: 25px; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif;">
+  <div style="text-align: center; margin-bottom: 18px;">
+    <span style="background: #d4af37; color: #121212; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase;">Igbo Calendar • Event Planner</span>
+    <h2 style="color: #d4af37; margin: 10px 0 5px;">Igbo Market Day Calendar</h2>
+    <p style="color: #aaaaaa; font-size: 14px; margin: 0;">Plan traditional weddings, ceremonies, and business launches on the right Market Day. Tap any day.</p>
+  </div>
+
+  <!-- Month Navigation -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; background: #1a1a1a; padding: 10px 15px; border-radius: 8px; border: 1px solid #333;">
+    <button onclick="changeCalMonth(-1)" style="background: #2a2a2a; color: #d4af37; border: 1px solid #d4af37; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold;">← Prev</button>
+    <strong id="cal-month-label" style="font-size: 17px; color: #d4af37;"></strong>
+    <button onclick="changeCalMonth(1)" style="background: #2a2a2a; color: #d4af37; border: 1px solid #d4af37; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold;">Next →</button>
+  </div>
+
+  <!-- Weekday Headers -->
+  <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: 12px; font-weight: bold; color: #999; margin-bottom: 8px;">
+    <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+  </div>
+
+  <!-- Calendar Grid -->
+  <div id="cal-days-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;"></div>
+
+  <!-- Tap Detail -->
+  <div id="cal-day-detail" style="display: none; margin-top: 16px; background: #1a1a1a; border-left: 3px solid #d4af37; padding: 14px; border-radius: 8px; text-align: left; font-size: 14px; line-height: 1.6;"></div>
+
+  <!-- Legend -->
+  <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 16px; font-size: 12px; color: #ccc;">
+    <span>🔥 <strong style="color: #ff6b6b;">Eke</strong> (Fire)</span>
+    <span>💧 <strong style="color: #4dabf7;">Orie</strong> (Water)</span>
+    <span>🌍 <strong style="color: #69db7c;">Afọ</strong> (Earth)</span>
+    <span>🌬 <strong style="color: #ffd43b;">Nkwọ</strong> (Air)</span>
+  </div>
+</div>
+
+<script>
+  let calDate = new Date();
+
+  const calMeanings = {
+    EKE: "🔥 EKE — Fire • Creation & Bold Action. Best for: starting projects, launching business, planting. Caution: avoid hot temper.",
+    ORIE: "💧 ORIE — Water • Community & Peace. Best for: family meetings, reconciliation, networking, healing. Caution: avoid gossip.",
+    "AFỌ": "🌍 AFỌ — Earth • Wisdom, Law & Truth. Best for: seeking elders' counsel, honest agreements. Caution: stand on truth — nothing hidden from Ala.",
+    "NKWỌ": "🌬 NKWỌ — Air • Prosperity, Trade & Travel. Best for: market trade, expanding business, travel. Caution: stay focused, don't scatter."
+  };
+
+  function renderIgboCalendar() {
+    const year = calDate.getFullYear();
+    const month = calDate.getMonth();
+    const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    document.getElementById("cal-month-label").textContent = `${monthNames[month]} ${year}`;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const refDate = Date.UTC(2026, 9, 27); // Oct 27, 2026 = Eke
+
+    const mDays = [
+      { name: "EKE", color: "#ff6b6b" },
+      { name: "ORIE", color: "#4dabf7" },
+      { name: "AFỌ", color: "#69db7c" },
+      { name: "NKWỌ", color: "#ffd43b" }
+    ];
+
+    const grid = document.getElementById("cal-days-grid");
+    grid.innerHTML = "";
+
+    for (let i = 0; i < firstDay; i++) {
+      const empty = document.createElement("div");
+      grid.appendChild(empty);
+    }
+
+    const today = new Date();
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const cellUTC = Date.UTC(year, month, d);
+      const diff = Math.round((cellUTC - refDate) / (1000 * 60 * 60 * 24));
+      const mObj = mDays[((diff % 4) + 4) % 4];
+
+      const isToday = (d === today.getDate() && month === today.getMonth() && year === today.getFullYear());
+
+      const cell = document.createElement("div");
+      cell.style.cssText = `background: ${isToday ? "#2b220e" : "#1a1a1a"}; border: 1px solid ${isToday ? "#d4af37" : "#2c2c2c"}; border-radius: 8px; padding: 8px 4px; text-align: center; cursor: pointer;`;
+      cell.innerHTML = `
+        <div style="font-size: 14px; font-weight: bold; color: #fff;">${d}</div>
+        <div style="font-size: 10px; font-weight: bold; color: ${mObj.color}; margin-top: 3px;">${mObj.name}</div>
+      `;
+      cell.onclick = () => {
+        const detail = document.getElementById("cal-day-detail");
+        detail.style.display = "block";
+        detail.innerHTML = `<strong style="color:#d4af37;">${monthNames[month]} ${d}, ${year} — ${mObj.name}</strong><br>${calMeanings[mObj.name]}`;
+      };
+      grid.appendChild(cell);
+    }
+  }
+
+  function changeCalMonth(step) {
+    calDate.setMonth(calDate.getMonth() + step);
+    renderIgboCalendar();
+  }
+
+  renderIgboCalendar();
+</script>
 <header>
 <img src="809655473_2168170644047666_3995855586229028579_n.jpg" alt="Omenala Logo">
 <div><h1>OMENALA</h1><p>WEB3 • Igbo Culture on Solana</p></div>
