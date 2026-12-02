@@ -188,7 +188,175 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
 <img src="809655473_2168170644047666_3995855586229028579_n.jpg" alt="Omenala Logo">
 <div><h1>OMENALA</h1><p>WEB3 • Igbo Culture on Solana</p></div>
 </header>
+<!-- 4. NDI IGBO HALL OF FAME — DAILY ROTATING SPOTLIGHT — 21 LEGENDS -->
+<div id="omenala-hall-of-fame" style="max-width: 680px; margin: 30px auto; background: #121212; border: 1px solid #d4af37; border-radius: 12px; padding: 25px; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <span style="background: #d4af37; color: #121212; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase;">Today in Igbo Heritage</span>
+    <button onclick="nextLegendSpotlight()" style="background: none; border: 1px solid #d4af37; color: #d4af37; padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;">Next Legend →</button>
+  </div>
 
+  <div id="hof-counter" style="font-size: 12px; color: #d4af37; margin-bottom: 8px;">Legend 1 of 21</div>
+  <h3 id="hof-name" style="color: #d4af37; font-size: 21px; margin: 0 0 4px;"></h3>
+  <div id="hof-title" style="font-size: 13px; color: #999; margin-bottom: 12px;"></div>
+  <p id="hof-bio" style="font-size: 14px; line-height: 1.6; color: #e5e5e5; margin: 0 0 12px;"></p>
+  <div id="hof-quote" style="background: #1a1a1a; border-left: 3px solid #d4af37; padding: 10px 14px; font-style: italic; font-size: 13px; color: #f0e6d2; border-radius: 6px; margin-bottom: 12px;"></div>
+  <button onclick="shareLegend()" style="background: #1DA1F2; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer;">Share This Legend on X</button>
+</div>
+
+<script>
+  const igboLegends = [
+    {
+      name: "Nwanyeruwa & The Aba Women's War (1929)",
+      title: "Umuada Courage & Anti-Colonial Resistance",
+      bio: "In 1929, Nwanyeruwa of Oloko sparked the historic Ogu Umunwanyi (Women's War), uniting tens of thousands of Igbo women across Eastern Nigeria to defend economic justice and community rights.",
+      quote: "\"Umuada stand for truth — when women unite, unjust laws fall.\""
+    },
+    {
+      name: "Chinua Achebe (1930 – 2013)",
+      title: "Literary Giant & Custodian of Igbo Proverbs",
+      bio: "Born in Ogidi, Anambra State, Chinua Achebe brought Igbo philosophy, Ofo na Ogu, and proverbs to the global stage through his timeless masterpiece 'Things Fall Apart.'",
+      quote: "\"Proverbs are the palm oil with which words are eaten.\""
+    },
+    {
+      name: "Olaudah Equiano (c. 1745 – 1797)",
+      title: "Igbo Abolitionist & Global Author",
+      bio: "Kidnapped from Essaka in Igboland as a child, Equiano survived enslavement, purchased his freedom, and wrote a world-changing autobiography documenting 18th-century Igbo customs and laws.",
+      quote: "\"We are almost a nation of dancers, musicians, and poets.\""
+    },
+    {
+      name: "Dr. Nnamdi Azikiwe — Zik of Africa (1904 – 1996)",
+      title: "Pan-African Statesman & First President of Nigeria",
+      bio: "Born in Zungeru to parents from Onitsha, Zik championed African independence, education, and Pan-African unity across the continent.",
+      quote: "\"Show the light and the people will find the way.\""
+    },
+    {
+      name: "King Jaja of Opobo (1821 – 1891)",
+      title: "Igbo Merchant King & Defender of Sovereignty",
+      bio: "Born in Umuduruoha, Amaigbo (Imo State), Jaja rose from humble beginnings to become one of West Africa's wealthiest palm oil monarchs and a fierce defender of African trade independence.",
+      quote: "\"True leadership protects the trade and dignity of the people.\""
+    },
+    {
+      name: "Flora Nwapa (1931 – 1993)",
+      title: "First African Woman Novelist in English",
+      bio: "Born in Oguta, Imo State, Flora Nwapa wrote 'Efuru' (1966) — the first novel in English by an African woman — centering Igbo women's lives, markets, and spirituality.",
+      quote: "\"Women must tell their own stories.\""
+    },
+    {
+      name: "Cyprian Ekwensi (1921 – 2007)",
+      title: "Pioneer of Nigerian Literature",
+      bio: "Born in Minna to Igbo parents from Nkwelle-Ezunaka, Ekwensi wrote 'People of the City' and 'Jagua Nana', bringing urban Igbo life and Lagos markets to world literature.",
+      quote: "\"The city is a story that never sleeps.\""
+    },
+    {
+      name: "Margaret Ekpo (1914 – 2006)",
+      title: "Women's Rights Leader & Politician",
+      bio: "Born in Creek Town, Margaret Ekpo fought for women's political participation, market women's rights, and independence, becoming one of Nigeria's first female political leaders.",
+      quote: "\"Women must sit where decisions are made.\""
+    },
+    {
+      name: "Dr. Michael Okpara (1920 – 1984)",
+      title: "Premier of Eastern Region & Builder",
+      bio: "Born in Umuahia, M.I. Okpara as Premier built schools, hospitals, farms, and industries across the East — the golden age of Eastern Nigeria's development.",
+      quote: "\"Build for the people, and the people will build the nation.\""
+    },
+    {
+      name: "Dr. Akanu Ibiam (1906 – 1995)",
+      title: "Medical Missionary & First Governor of Eastern Region",
+      bio: "Born in Unwana, Ebonyi State, Akanu Ibiam was a medical doctor, missionary, and statesman who built hospitals and schools, and served as first Governor of the Eastern Region.",
+      quote: "\"Service to humanity is service to God.\""
+    },
+    {
+      name: "Dr. Nwafor Orizu (1915 – 1999)",
+      title: "Educator & Senate President",
+      bio: "Born in Nnewi, Nwafor Orizu founded the American Council on African Education, helped hundreds of Igbo students study abroad, and became Nigeria's second Senate President.",
+      quote: "\"Education is the key that opens every door.\""
+    },
+    {
+      name: "Sam Mbakwe (1929 – 2004) — Dee Sam",
+      title: "Governor of Old Imo State",
+      bio: "Born in Avutu, Obowo, Dee Sam Mbakwe is remembered as the people's governor — he built Imo Airport, industries, and schools with honesty and courage.",
+      quote: "\"Leadership is service, not stealing.\""
+    },
+    {
+      name: "Chukwuemeka Ike (1931 – 2020)",
+      title: "Author & Custodian of Igbo Culture",
+      bio: "Born in Ndikelionwu, Anambra, Chukwuemeka Ike wrote 'Toads for Supper', 'The Bottled Leopard', and 'Sunset at Dawn' — novels that preserved Igbo customs for new generations.",
+      quote: "\"A people who forget their stories forget themselves.\""
+    },
+    {
+      name: "Dr. Ngozi Okonjo-Iweala (1954 – )",
+      title: "Economist & Director-General of the WTO",
+      bio: "Born in Ogwashi-Ukwu, Dr. Ngozi Okonjo-Iweala became Nigeria's first female Finance Minister and the first woman and first African to lead the World Trade Organization.",
+      quote: "\"Do the hard work, and let excellence speak.\""
+    },
+    {
+      name: "【entity-Chimamanda Ngozi Adichie¦canonical_name=Chimamanda Ngozi Adichie】 (1977 – )",
+      title: "Global Author & Storyteller",
+      bio: "Born in Enugu, raised in Nsukka, 【entity-Chimamanda Ngozi Adichie¦canonical_name=Chimamanda Ngozi Adichie】 wrote 'Half of a Yellow Sun', 'Purple Hibiscus', and 'Americanah', carrying Igbo stories to millions worldwide.",
+      quote: "\"Stories matter. Many stories matter.\""
+    },
+    {
+      name: "Philip Emeagwali (1954 – )",
+      title: "Computer Scientist & Pioneer of Supercomputing",
+      bio: "Born in Akure to Igbo parents from Onitsha, Philip Emeagwali won the 1989 Gordon Bell Prize for using 65,000 processors to solve complex oil-reservoir problems — a foundation of modern supercomputing.",
+      quote: "\"The computer is the new drum of Africa.\""
+    },
+    {
+      name: "Chief Oliver De Coque (1947 – 2008)",
+      title: "King of Highlife & Ogene Music",
+      bio: "Born in Ezinifite, Anambra, Oliver De Coque blended Ogene, Igbo guitar, and highlife into songs that taught proverbs, praise, and morality across Africa.",
+      quote: "\"Music is the proverb that dances.\""
+    },
+    {
+      name: "Chief Osita Osadebe (1936 – 2007)",
+      title: "Highlife Legend & Osondi Owendi",
+      bio: "Born in Atani, Anambra, Osita Osadebe sang 'Osondi Owendi' — one of Africa's most loved highlife songs — celebrating hard work, humility, and Igbo pride.",
+      quote: "\"Osondi Owendi — the one who rejects others rejects himself.\""
+    },
+    {
+      name: "【entity-Chief Pete Edochie¦canonical_name=Chief Pete Edochie】 (1947 – 2026)",
+      title: "Actor & Voice of Okonkwo — Rest in Peace",
+      bio: "Born in Enugu, 【entity-Pete Edochie¦canonical_name=Pete Edochie】 played Okonkwo in the TV adaptation of 'Things Fall Apart', becoming the face of Igbo elder wisdom for generations. He passed on 25th November 2026 in Enugu, aged 79, after a battle with prostate cancer. His proverbs live on.",
+      quote: "\"A man who respects elders respects his Chi.\""
+    },
+    {
+      name: "Kenneth Nnebue (1947 – )",
+      title: "Father of Nollywood",
+      bio: "Born in Uke, Anambra, Kenneth Nnebue produced 'Living in Bondage' (1992) — the film that launched Nollywood, today one of the largest film industries in the world.",
+      quote: "\"One story can employ a whole village.\""
+    },
+    {
+      name: "Mazi Nnamdi Kanu (1967 – )",
+      title: "Leader of IPOB & Advocate for Biafran Self-Determination",
+      bio: "Born in Isiama Afaraukwu, Umuahia, Abia State, Mazi Nnamdi Kanu founded Radio Biafra and leads the Indigenous People of Biafra (IPOB), advocating for self-determination for the Igbo and Biafran peoples. His movement has shaped modern Igbo political discussion.",
+      quote: "\"We are not afraid to speak truth to power.\""
+    }
+  ];
+
+  let legendIndex = new Date().getDate() % igboLegends.length;
+
+  function renderLegend() {
+    const item = igboLegends[legendIndex];
+    document.getElementById("hof-name").textContent = item.name;
+    document.getElementById("hof-title").textContent = item.title;
+    document.getElementById("hof-bio").textContent = item.bio;
+    document.getElementById("hof-quote").textContent = item.quote;
+    document.getElementById("hof-counter").textContent = `Legend ${legendIndex + 1} of ${igboLegends.length}`;
+  }
+
+  function nextLegendSpotlight() {
+    legendIndex = (legendIndex + 1) % igboLegends.length;
+    renderLegend();
+  }
+
+  function shareLegend() {
+    const item = igboLegends[legendIndex];
+    const text = `Today in Igbo Heritage: ${item.name}\n${item.title}\n\n${item.quote}\n\nLearn more at omenalaweb3.com\n$OMENALA • @omenalacrypto`;
+    window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text), "_blank");
+  }
+
+  renderLegend();
+</script>
 <div class="ticker" id="ticker">🔥 Eke • 💧 Orie • 🌍 Afo • 🌬 Nkwo — Check Today's Market Day in the Calendar Above • Omenala Web3 • $OMENALA</div>
 
 <div class="hero">
