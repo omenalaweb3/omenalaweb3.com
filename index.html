@@ -834,6 +834,104 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
 
   loadMarketScenario();
 </script>
+  <!-- 1. DAILY "CHI & MARKET DAY" MORNING ORACLE + STREAK -->
+<div id="omenala-daily-oracle" style="max-width: 680px; margin: 30px auto; background: #121212; border: 1px solid #d4af37; border-radius: 12px; padding: 25px; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif; text-align: center;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+    <span style="background: #d4af37; color: #121212; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase;">Daily Ritual • Chi Oracle</span>
+    <span id="omenala-streak-badge" style="background: #1e1e1e; border: 1px solid #d4af37; color: #d4af37; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold;">🔥 Streak: 0 Days</span>
+  </div>
+
+  <h2 style="color: #d4af37; margin: 5px 0;">Check Today's Omenala Alignment</h2>
+  <p style="color: #aaaaaa; font-size: 14px; margin: 0 0 18px;">Tap once each day to receive today's Market Day guidance and build your Elder streak.</p>
+
+  <button id="oracle-checkin-btn" onclick="claimDailyOracle()" style="background: #d4af37; color: #121212; border: none; padding: 14px 26px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; margin-bottom: 15px;">✨ Reveal Today's Chi & Market Day Guidance</button>
+
+  <div id="oracle-result-card" style="display: none; background: #1a1a1a; border-left: 4px solid #d4af37; padding: 18px; border-radius: 8px; text-align: left;">
+    <h3 id="oracle-day-title" style="color: #d4af37; margin: 0 0 8px; font-size: 18px;"></h3>
+    <p id="oracle-guidance" style="color: #e5e5e5; font-size: 14px; line-height: 1.6; margin: 0 0 10px; white-space: pre-line;"></p>
+    <p id="oracle-proverb" style="color: #f0e6d2; font-style: italic; font-size: 14px; margin: 0 0 14px;"></p>
+    <a id="oracle-share-x" target="_blank" style="display: inline-block; background: #1DA1F2; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: bold;">Share My Daily Check-In on X</a>
+  </div>
+</div>
+
+<script>
+  function getLocalDateStr(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function initStreakDisplay() {
+    const streak = parseInt(localStorage.getItem("omenala_streak") || "0", 10);
+    document.getElementById("omenala-streak-badge").textContent = `🔥 Streak: ${streak} Day${streak === 1 ? "" : "s"}`;
+    // If already checked in today, show Checked In
+    const lastCheck = localStorage.getItem("omenala_last_checkin");
+    if (lastCheck === getLocalDateStr(new Date())) {
+      document.getElementById("oracle-checkin-btn").textContent = "✅ Checked In Today — Tap to See Again";
+    }
+  }
+
+  function claimDailyOracle() {
+    const refDate = Date.UTC(2026, 9, 27); // Oct 27, 2026 = Eke
+    const now = new Date();
+    const todayStr = getLocalDateStr(now);
+    const todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffDays = Math.round((todayUTC - refDate) / (1000 * 60 * 60 * 24));
+    const idx = ((diffDays % 4) + 4) % 4;
+
+    const oracleData = [
+      {
+        title: "🔥 EKE DAY — Fire • East (Creation & Bold Action)",
+        guidance: "✅ Best for: Starting new projects, launching business, planting, and taking bold steps.\n⚠️ Caution: Avoid hot temper and hasty arguments. Balance fire with cool water.",
+        proverb: "\"Onye kwe, chi ya ekwe.\" — When a person agrees, their personal spirit agrees."
+      },
+      {
+        title: "💧 ORIE DAY — Water • West (Community & Peacemaking)",
+        guidance: "✅ Best for: Family meetings, reconciliation, networking, and healing relationships.\n⚠️ Caution: Avoid gossip and overthinking. Flow calmly around obstacles.",
+        proverb: "\"Igwe bụ ike.\" — Unity is strength."
+      },
+      {
+        title: "🌍 AFỌ DAY — Earth • North (Wisdom, Law & Truth)",
+        guidance: "✅ Best for: Seeking counsel from elders, signing honest agreements, and grounding yourself.\n⚠️ Caution: Stand strictly on truth — nothing is hidden from Ala (Mother Earth).",
+        proverb: "\"Ofo na Ogu anaghị egbu onye aka dị ọcha.\" — Truth and Justice do not harm clean hands."
+      },
+      {
+        title: "🌬 NKWỌ DAY — Air • South (Prosperity, Trade & Travel)",
+        guidance: "✅ Best for: Market trade, expanding business, traveling, and sharing ideas far and wide.\n⚠️ Caution: Stay focused so your energy does not scatter like wind.",
+        proverb: "\"Akụ rue ụlọ.\" — True wealth is wealth that reaches home."
+      }
+    ];
+
+    // Update Streak
+    const lastCheck = localStorage.getItem("omenala_last_checkin");
+    let streak = parseInt(localStorage.getItem("omenala_streak") || "0", 10);
+
+    if (lastCheck !== todayStr) {
+      const yesterday = new Date(now);
+      yesterday.setDate(now.getDate() - 1);
+      const yestStr = getLocalDateStr(yesterday);
+      streak = (lastCheck === yestStr) ? streak + 1 : 1;
+      localStorage.setItem("omenala_streak", streak);
+      localStorage.setItem("omenala_last_checkin", todayStr);
+    }
+
+    initStreakDisplay();
+
+    const todayOracle = oracleData[idx];
+    document.getElementById("oracle-day-title").textContent = todayOracle.title;
+    document.getElementById("oracle-guidance").innerText = todayOracle.guidance;
+    document.getElementById("oracle-proverb").textContent = todayOracle.proverb;
+    document.getElementById("oracle-result-card").style.display = "block";
+    document.getElementById("oracle-checkin-btn").textContent = "✅ Checked In Today";
+
+    const tweet = `Day ${streak} Omenala Streak! 🔥\nToday is ${todayOracle.title.split("—")[0].trim()} on the Igbo Calendar.\n\nCheck your daily Igbo Market Day alignment at omenalaweb3.com @omenalacrypto $OMENALA`;
+    // FIXED: Correct X share link
+    document.getElementById("oracle-share-x").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(tweet);
+  }
+
+  window.addEventListener("load", initStreakDisplay);
+</script>
 <script>
 function translateIgbo(){
 var w = document.getElementById('igboInput').value.toLowerCase().trim();
