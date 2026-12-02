@@ -561,6 +561,77 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
       }
     }
   </script>
+  <!-- 3. OMENALA 4-COWRIE SHELL (AYORO) WISDOM CAST -->
+<div id="omenala-cowrie-cast" style="max-width: 680px; margin: 30px auto; background: #121212; border: 1px solid #d4af37; border-radius: 12px; padding: 25px; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif; text-align: center;">
+  <span style="background: #d4af37; color: #121212; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase;">Series 3 • Ayọrọ Wisdom</span>
+  <h2 style="color: #d4af37; margin: 10px 0 5px;">Cast the Four Cowrie Shells (Ayọrọ)</h2>
+  <p style="color: #aaaaaa; font-size: 14px; margin: 0 0 20px;">Focus on a question in your heart and tap below to cast the four shells for ancestral proverb guidance.</p>
+
+  <!-- Shells Mat -->
+  <div id="cowrie-mat" style="background: #1c160d; border: 2px solid #8c6d1f; border-radius: 12px; padding: 20px; margin-bottom: 8px; display: flex; justify-content: center; gap: 18px; font-size: 44px;">
+    <span>🐚</span><span>🐚</span><span>🐚</span><span>🐚</span>
+  </div>
+  <div id="cowrie-count" style="font-size: 13px; color: #d4af37; font-weight: bold; margin-bottom: 14px;">4 shells • Tap Cast to reveal</div>
+
+  <button onclick="castCowrieShells()" style="background: #d4af37; color: #121212; border: none; padding: 13px 26px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; margin-bottom: 16px;">🐚 Cast Ayọrọ Shells</button>
+
+  <div id="cowrie-reading" style="display: none; background: #1a1a1a; border-left: 4px solid #d4af37; padding: 16px; border-radius: 8px; text-align: left;">
+    <div id="cowrie-pattern-name" style="font-size: 13px; color: #d4af37; font-weight: bold; text-transform: uppercase; margin-bottom: 6px;"></div>
+    <p id="cowrie-igbo-chant" style="font-size: 17px; font-weight: bold; color: #ffffff; margin: 0 0 6px;"></p>
+    <p id="cowrie-eng-meaning" style="font-size: 14px; color: #cccccc; margin: 0;"></p>
+  </div>
+</div>
+
+<script>
+  function castCowrieShells() {
+    let openCount = 0;
+    let shellsHtml = "";
+
+    for (let i = 0; i < 4; i++) {
+      const isOpen = Math.random() >= 0.5;
+      if (isOpen) openCount++;
+      // FIXED: Keep big visual shells, not tiny text
+      shellsHtml += `<span style="font-size:44px;">${isOpen ? "🐚" : "🟤"}</span>`;
+    }
+
+    document.getElementById("cowrie-mat").innerHTML = shellsHtml;
+    document.getElementById("cowrie-count").textContent = `${openCount} Open • ${4 - openCount} Closed`;
+
+    const readings = {
+      4: {
+        name: "4 Open Shells — Ịhụ Ụzọ (Clear Path & Open Doors)",
+        igbo: "\"Ụzọ gị ghere oghe. Onye kwe, chi ya ekwe!\"",
+        eng: "All four shells face upward. Your path is clear and favor surrounds your endeavor. Move forward with confidence and clean hands."
+      },
+      3: {
+        name: "3 Open, 1 Closed — Ndụmọdụ Ndị Ichie (Patience & Counsel)",
+        igbo: "\"Gaa nwayọọ nwayọọ; ihe dị mma na-abịa.\"",
+        eng: "Success is near, but one detail requires patience. Consult a trusted elder or review your plans carefully before rushing."
+      },
+      2: {
+        name: "2 Open, 2 Closed — Ofo na Ogu (Balance & Fairness)",
+        igbo: "\"Egbe bere, ugo bere — Kwụsie ike n'eziokwu.\"",
+        eng: "Perfect equilibrium. Stand firmly on honesty and fairness in your dealings, and peace will settle any dispute in your favor."
+      },
+      1: {
+        name: "1 Open, 3 Closed — Nchedo Ala (Protection & Inner Strength)",
+        igbo: "\"Onye ajụrụ ajụ anaghị ajụ onwe ya.\"",
+        eng: "External support may feel quiet right now, but your personal Chi is with you. Stay disciplined, guard your secrets, and keep building."
+      },
+      0: {
+        name: "4 Closed Shells — Ịchigharị Azụ (Pause, Rest & Realign)",
+        igbo: "\"Zuo ike, gee ntị n'ala tupu ị gaa n'ihu.\"",
+        eng: "A sign to pause and reflect. Rest, cleanse your mind, and wait for the next Market Day cycle before making major decisions."
+      }
+    };
+
+    const res = readings[openCount];
+    document.getElementById("cowrie-pattern-name").textContent = res.name;
+    document.getElementById("cowrie-igbo-chant").textContent = res.igbo;
+    document.getElementById("cowrie-eng-meaning").textContent = res.eng;
+    document.getElementById("cowrie-reading").style.display = "block";
+  }
+</script>
 </section>
   <!-- 1. OMENALA INTERACTIVE "IWA OJI" RITUAL SIMULATOR -->
   <span style="background: #d4af37; color: #121212; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase;">Omenala Ritual • Iwa Oji</span>
