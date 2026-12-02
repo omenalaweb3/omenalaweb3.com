@@ -35,11 +35,10 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
 </style>
 </head>
 </body>
-<!-- OMENALA STICKY NAVBAR - 4 NEW GAMES ADDED -->
+<!-- OMENALA STICKY NAVBAR - 4 NEW GAMES + 21 LEGENDS ADDED -->
 <style>
   #omenala-navbar { position: sticky; top: 0; z-index: 9999; background: #0d0d0d; border-bottom: 2px solid #d4af37; }
-    .omenala-nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: flex-end; padding: 10px 16px; }
-  .omenala-brand { color: #d4af37; font-weight: 900; font-size: 20px; letter-spacing: 1px; text-decoration: none; }
+  .omenala-nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: flex-end; padding: 10px 16px; }
   .omenala-menu-toggle { background: #d4af37; color: #121212; border: none; padding: 8px 14px; border-radius: 8px; font-size: 20px; font-weight: bold; cursor: pointer; }
   .omenala-nav-links { display: none; list-style: none; margin: 0; padding: 0 16px 14px; background: #0d0d0d; }
   .omenala-nav-links.omenala-open { display: block; }
@@ -60,6 +59,10 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
     <button class="omenala-menu-toggle" onclick="toggleOmenalaMenu()" aria-label="Toggle Menu">☰</button>
   </div>
   <ul class="omenala-nav-links" id="omenala-nav-menu">
+    <li><a href="#omenala-calendar-widget" onclick="closeOmenalaMenu()">📅 Calendar</a></li>
+    <li><a href="#omenala-hall-of-fame" onclick="closeOmenalaMenu()">⭐ Hall of Fame — 21 Legends</a></li>
+    <li><a href="#omenala-daily-oracle" onclick="closeOmenalaMenu()">✨ Daily Oracle</a></li>
+    <li><a href="#omenala-cowrie-cast" onclick="closeOmenalaMenu()">🐚 Cowrie Cast</a></li>
     <li><a href="#collections" onclick="closeOmenalaMenu()">🏛 Collections</a></li>
     <li><a href="#omenala-iwa-oji" onclick="closeOmenalaMenu()">Iwa Oji</a></li>
     <li><a href="#omenala-ekele-builder" onclick="closeOmenalaMenu()">🌅 Ekele</a></li>
