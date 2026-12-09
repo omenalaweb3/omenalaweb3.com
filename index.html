@@ -192,6 +192,72 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
 <img src="809655473_2168170644047666_3995855586229028579_n.jpg" alt="Omenala Logo">
 <div><h1>OMENALA</h1><p>WEB3 • Igbo Culture on Solana</p></div>
 </header>
+  <!-- BIRTH MARKET DAY CALCULATOR -->
+<div id="omenala-birth-day" style="max-width: 680px; margin: 30px auto; background: #121212; border: 1px solid #d4af37; border-radius: 12px; padding: 25px; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif; text-align: center;">
+  <span style="background: #d4af37; color: #121212; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase;">Identity • Birth Alignment</span>
+  <h2 style="color: #d4af37; margin: 10px 0 6px;">Which Igbo Market Day Were You Born On?</h2>
+  <p style="color: #aaaaaa; font-size: 14px; margin: 0 0 18px;">Enter your date of birth to discover your Igbo Market Day, element, and traditional day name.</p>
+
+  <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px;">
+    <input type="date" id="birth-date-input" style="padding: 12px 14px; border-radius: 8px; border: 1px solid #d4af37; background: #1e1e1e; color: #ffffff; font-size: 15px;">
+    <button onclick="findBirthMarketDay()" style="background: #d4af37; color: #121212; border: none; padding: 12px 22px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px;">🔍 Reveal My Market Day</button>
+  </div>
+
+  <div id="birth-day-result" style="display: none; background: #1a1a1a; border-left: 4px solid #d4af37; padding: 18px; border-radius: 8px; text-align: left;">
+    <h3 id="birth-day-title" style="color: #d4af37; margin: 0 0 6px; font-size: 20px;"></h3>
+    <p id="birth-day-names" style="color: #ffffff; font-weight: bold; font-size: 14px; margin: 0 0 8px;"></p>
+    <p id="birth-day-traits" style="color: #cccccc; font-size: 14px; line-height: 1.6; margin: 0 0 14px;"></p>
+    <a id="birth-share-x" target="_blank" style="display: inline-block; background: #1DA1F2; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: bold;">Share My Birth Market Day on X</a>
+  </div>
+</div>
+
+<script>
+  function findBirthMarketDay() {
+    const val = document.getElementById("birth-date-input").value;
+    if (!val) {
+      alert("Please select your date of birth first.");
+      return;
+    }
+
+    const parts = val.split("-");
+    const birthUTC = Date.UTC(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    const refUTC = Date.UTC(2026, 9, 27); // Oct 27, 2026 = Eke
+    const diffDays = Math.round((birthUTC - refUTC) / (1000 * 60 * 60 * 24));
+    const idx = ((diffDays % 4) + 4) % 4;
+
+    const profiles = [
+      {
+        day: "🔥 EKE — Fire • East (The Creator)",
+        names: "Traditional Day Names: Okeke, Nwaeke, Nwakaego, Mgbaeke",
+        traits: "Born on Eke, you carry the spark of Fire and new beginnings. You are bold, energetic, independent, and built to pioneer projects others fear to start."
+      },
+      {
+        day: "💧 ORIE — Water • West (The Peacemaker)",
+        names: "Traditional Day Names: Okorie, Nwaorie, Mgborie",
+        traits: "Born on Orie, you carry the wisdom of Water. You are diplomatic, community-minded, calm under pressure, and gifted at uniting people."
+      },
+      {
+        day: "🌍 AFỌ — Earth • North (The Truth-Bearer)",
+        names: "Traditional Day Names: Okafor, Nwafor, Mgbafor",
+        traits: "Born on Afọ, you are grounded in Ala (Mother Earth). You value honesty, justice, stability, and deep wisdom—people naturally trust your counsel."
+      },
+      {
+        day: "🌬 NKWỌ — Air • South (The Pathfinder)",
+        names: "Traditional Day Names: Okonkwo, Nwankwo, Mgbankwo",
+        traits: "Born on Nkwọ, you move with the speed of Air. You are enterprising, adaptable, persuasive, and destined for commerce, travel, and expansion."
+      }
+    ];
+
+    const p = profiles[idx];
+    document.getElementById("birth-day-title").textContent = p.day;
+    document.getElementById("birth-day-names").textContent = p.names;
+    document.getElementById("birth-day-traits").textContent = p.traits;
+    document.getElementById("birth-day-result").style.display = "block";
+
+    const tweet = encodeURIComponent(`I just discovered I was born on ${p.day.split("—")[0].trim()} on the Igbo Calendar! 🏛✨\n\nFind your Igbo Birth Market Day & traditional name at omenalaweb3.com @omenalacrypto $OMENALA`);
+    document.getElementById("birth-share-x").href = `https://twitter.com/intent/tweet?text=${tweet}`;
+  }
+</script>
 <!-- 4. NDI IGBO HALL OF FAME — DAILY ROTATING SPOTLIGHT — 21 LEGENDS -->
 <div id="omenala-hall-of-fame" style="max-width: 680px; margin: 30px auto; background: #121212; border: 1px solid #d4af37; border-radius: 12px; padding: 25px; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif;">
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
