@@ -510,6 +510,26 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
   loadOmenalaPrice();
   setInterval(loadOmenalaPrice, 60000);
 </script>
+  <!-- JUPITER SWAP WIDGET — BUY $OMENALA WITH SOL -->
+<div id="integrated-terminal" style="width: 100%; max-width: 420px; height: 550px; margin: 20px auto; border-radius: 16px; overflow: hidden; border: 1px solid #d4af37;"></div>
+
+<script src="https://terminal.jup.ag/main-v3.js"></script>
+<script>
+  window.addEventListener("load", function() {
+    window.Jupiter.init({
+      displayMode: "integrated",
+      integratedTargetId: "integrated-terminal",
+      endpoint: "https://api.mainnet-beta.solana.com",
+      strictTokenList: false,
+      formProps: {
+        fixedOutputMint: true,
+        initialInputMint: "So11111111111111111111111111111111111111112",
+        initialOutputMint: "AR4enFoN6aaCdrhAkA1gL7kWXckRhbPFPpRmk89xpump",
+      },
+    });
+  });
+</script>
+<p style="text-align:center;font-size:12px;color:#999;max-width:420px;margin:0 auto 20px;">Swap SOL → $OMENALA directly on omenalaweb3.com via Jupiter. Verify contract: AR4enFoN6aaCdrhAkA1gL7kWXckRhbPFPpRmk89xpump • Never share seed phrase.</p>
 
 <!-- OMENALA COLLECTION -->
 <section id="omenala-collection" class="dark" style="max-width:100%;background:#07120C;">
