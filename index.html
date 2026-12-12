@@ -1564,6 +1564,129 @@ document.getElementById('igboResult').innerText = dict[w] || "Not in small dicti
 }
 </script>
 <!-- END ADAGES -->
+  <!-- OTU IGBO KNOWLEDGE TEST (20-QUESTION RANDOMIZED ENGINE) -->
+<div id="omenala-quiz-box" style="background: #141414; color: #fff; padding: 28px; border-radius: 14px; border: 1px solid #d4af37; max-width: 650px; margin: 25px auto; font-family: sans-serif;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <span style="color: #d4af37; font-weight: bold; font-size: 0.85em; letter-spacing: 1px;">OTU IGBO KNOWLEDGE TEST</span>
+    <span id="quiz-progress" style="color: #aaa; font-size: 0.9em;">Question 1 of 10</span>
+  </div>
+  <h3 id="quiz-question" style="margin-top: 0; color: #fff; line-height: 1.4;">Loading question...</h3>
+  <div id="quiz-options" style="display: flex; flex-direction: column; gap: 10px; margin: 20px 0;"></div>
+  <div id="quiz-feedback" style="display: none; padding: 14px; border-radius: 8px; margin-bottom: 16px; font-size: 0.92em; line-height: 1.5;"></div>
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+    <span id="quiz-score-badge" style="color: #d4af37; font-weight: bold;">Score: 0 / 10</span>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <button id="quiz-next-btn" style="display: none; background: #d4af37; color: #000; font-weight: bold; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;">Next Question →</button>
+      <button id="quiz-restart-btn" style="display: none; background: #262626; color: #fff; border: 1px solid #d4af37; font-weight: bold; padding: 10px 18px; border-radius: 8px; cursor: pointer;">🔄 Play New Round</button>
+      <a id="quiz-share-btn" href="#" target="_blank" rel="noopener noreferrer" style="display: none; background: #1da1f2; color: #fff; font-weight: bold; padding: 10px 18px; border-radius: 8px; text-decoration: none;">Share Score on X</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const OMENALA_QUESTION_BANK = [
+    { question: "What are the four sacred market days of the traditional Igbo week in order?", options: ["Eke, Orie, Afo, Nkwo", "Afo, Eke, Nkwo, Orie", "Orie, Nkwo, Eke, Afo", "Nkwo, Afo, Orie, Eke"], answer: 0, explanation: "The Igbo week consists of four days: Eke (Fire), Orie (Water), Afo (Earth), and Nkwo (Air)." },
+    { question: "What does 'Ofo na Ogu' represent in Igbo law and tradition?", options: ["Truth, justice, peace, and innocence", "A festival for harvesting new yams", "A traditional marriage dowry", "A royal masquerade dance"], answer: 0, explanation: "Ofo is the sacred wooden staff of truth, and Ogu is the binding rope of peace and innocence." },
+    { question: "Which Mmanwu is revered as the King of Masquerades in Igboland?", options: ["Ijele", "Agbogho Mmuo", "Izaga", "Mgbadike"], answer: 0, explanation: "Ijele is the largest, most colourful, and most revered masquerade in Igboland, symbolizing authority and abundance." },
+    { question: "In the Igbo Apprenticeship Model (Igba Boyi), what happens on Settlement Day?", options: ["The Oga provides the apprentice with capital, goods, and blessings to start his own business", "The apprentice pays the Oga for five years of schooling", "The apprentice moves to another village to start over", "The community votes on a new market leader"], answer: 0, explanation: "After 5 to 7 years of loyal service and learning, the Oga settles the Nwa Boyi with capital and goods to become an independent business owner." },
+    { question: "Why does 'Mmuo' (Spirit) have no single element like Fire or Water in Omenala?", options: ["Because Mmuo is Head of All and stands above all four elements", "Because Mmuo only appears during the rainy season", "Because Mmuo is a physical market town", "Because Mmuo is a type of ancient currency"], answer: 0, explanation: "Mmuo represents the spirit realm — ancestors and divine forces — to which Fire, Water, Earth, and Air all bow." },
+    { question: "What does a 4-lobed Igbo kola nut (Oji Igbo) symbolize when broken by elders?", options: ["Peace, blessing, and the four Igbo market days (Eke, Orie, Afo, Nkwo)", "A warning of upcoming conflict", "The arrival of visitors from across the sea", "A ceremonial fast"], answer: 0, explanation: "Four lobes (Oji Udo na Ngozi) represent peace, blessing, and alignment with the four Igbo market days." },
+    { question: "Where were the ten ancient circular stepped pyramids of Igboland located?", options: ["Nsude, Udi Local Government Area, Enugu State", "Onitsha Main Market, Anambra State", "Oguta Lake, Imo State", "Arochukwu, Abia State"], answer: 0, explanation: "The Nsude Pyramids were built from hardened red earth in Nsude, Enugu, to honour Ala and the deity Uto." },
+    { question: "What does the famous Igbo governance principle 'Igbo enwe eze' mean?", options: ["The Igbo have no absolute king; power belongs to the community council", "Every village must have three kings", "Only warriors can make laws", "Kings rule without consulting elders"], answer: 0, explanation: "Igbo enwe eze reflects decentralized republican democracy where Amala, Umunna, Umuada, and Nze na Ozo govern by consensus." },
+    { question: "In Igbo cosmology, what is a person's 'Chi'?", options: ["Your personal spiritual guide and divine spark of destiny", "A traditional musical instrument", "The title given to a master trader", "A type of ceremonial clay pot"], answer: 0, explanation: "Chi is your personal divine guardian assigned by Chukwu — as the proverb says, 'Onye kwe, chi ya ekwe.'" },
+    { question: "What historic event took place at the Iva Valley Coal Mine in Enugu on November 18, 1949?", options: ["21 unarmed Igbo miners protesting for fair wages were killed, uniting Nigeria's independence movement", "The first New Yam Festival was celebrated", "The discovery of Igbo-Ukwu bronze artifacts", "The founding of the Ekumeku movement"], answer: 0, explanation: "The Iva Valley Massacre sparked nationwide solidarity and accelerated Nigeria's march toward independence." },
+    { question: "What does the carved wooden figure 'Ikenga' with two ram horns symbolize?", options: ["Personal strength, hard work, courage, and righteous achievement", "A tool used for counting lunar months", "A musical horn played during weddings", "A boundary marker between two villages"], answer: 0, explanation: "Ikenga means 'place of strength' and represents advancing through life with determination and clean hands." },
+    { question: "What does 'Nzu' (sacred white chalk) signify when offered to a guest before breaking Oji?", options: ["Purity of heart, peace, and sincere welcome without malice", "That the host is preparing to travel", "A request for payment", "The end of the village meeting"], answer: 0, explanation: "Offering Nzu shows that the host's heart is clean and peaceful toward the visitor." },
+    { question: "Which traditional societies in southern and eastern Igboland enforced law and safeguarded Nsibidi writing?", options: ["Ekpe and Okonko", "Iri Ji and Omugwo", "Uli and Mbari", "Igu Aro and Ikwa Ozu"], answer: 0, explanation: "Ekpe and Okonko societies adjudicated disputes, maintained social order, and preserved ancient Nsibidi symbols." },
+    { question: "What were the famous 'Mbari' houses of Owerri built to honour?", options: ["Ala (Mother Earth) and Amadioha as sacred offerings of gratitude and renewal", "Colonial governors visiting Imo State", "Storage of pre-colonial iron currency", "Training young apprentices in blacksmithing"], answer: 0, explanation: "Mbari houses were elaborate clay sculpture temples created in seclusion to honour Ala and ensure community peace." },
+    { question: "How many lunar months make up the traditional Igbo calendar year announced during 'Igu Aro'?", options: ["13 lunar months (Onwa Iri na Ato)", "10 lunar months", "8 lunar months", "16 lunar months"], answer: 0, explanation: "The traditional Igbo year tracks 13 lunar months aligned with agricultural and festival cycles." },
+    { question: "What is 'Uli' in traditional Igbo women's art?", options: ["Indigo dye and earth-pigment linear painting drawn on skin and compound walls", "A giant wooden slit drum played for war", "A bronze crown worn by Eze Nri", "A type of steamed bambara nut pudding"], answer: 0, explanation: "Uli is the classic Igbo women's art tradition using indigo juice on skin and natural pigments (Nzu, Uhie, Odo) on walls." },
+    { question: "How did the ancient Kingdom of Nri expand its influence across Igboland?", options: ["Through peace treaties, ritual authority, and moral law rather than military conquest", "By building naval warships on the Atlantic", "By banning all trade with neighbouring towns", "Through taxation by foreign mercenaries"], answer: 0, explanation: "Nri priests carried the staff of peace (Otonsi) to settle disputes and cleanse taboos without warfare." },
+    { question: "What is the purpose of 'Ikwa Ozu' in Igbo tradition?", options: ["Giving an honourable elder a dignified funeral transition into the ancestral council", "Naming a newborn child on the eighth day", "Blessing a new market square", "Initiating young men into an age grade"], answer: 0, explanation: "Ikwa Ozu celebrates a life lived with integrity and escorts the elder's spirit into Ala Mmuo (the ancestral realm)." },
+    { question: "What is the supreme moral rule required of every 'Nze na Ozo' titleholder?", options: ["An Ozo man cannot tell a lie", "An Ozo man must never eat yam", "An Ozo man must live alone", "An Ozo man must never travel"], answer: 0, explanation: "The core rule of Nze na Ozo is absolute honesty. Their word is accepted as final truth in village assemblies." },
+    { question: "Before paper money, how was an Igbo person's prosperity measured?", options: ["By the size of their Oba Ji (yam barn)", "By the number of goats in the compound", "By the colour of their wrapper", "By the height of their Obi house"], answer: 0, explanation: "Prosperity was measured by the Oba Ji. Successful farmers who harvested thousands of yams earned the title Eze Ji." }
+  ];
+
+  let quizQuestions = [], quizIndex = 0, quizScore = 0;
+
+  function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startQuiz() {
+    quizQuestions = shuffleArray(OMENALA_QUESTION_BANK).slice(0, 10).map(q => {
+      const order = shuffleArray([0, 1, 2, 3]);
+      return { ...q, shuffledOptions: order.map(i => q.options[i]), shuffledAnswer: order.indexOf(q.answer) };
+    });
+    quizIndex = 0; quizScore = 0;
+    document.getElementById('quiz-restart-btn').style.display = 'none';
+    document.getElementById('quiz-share-btn').style.display = 'none';
+    showQuestion();
+  }
+
+  function showQuestion() {
+    const q = quizQuestions[quizIndex];
+    document.getElementById('quiz-progress').textContent = 'Question ' + (quizIndex + 1) + ' of 10';
+    document.getElementById('quiz-question').textContent = q.question;
+    document.getElementById('quiz-feedback').style.display = 'none';
+    document.getElementById('quiz-next-btn').style.display = 'none';
+    document.getElementById('quiz-score-badge').textContent = 'Score: ' + quizScore + ' / 10';
+    const box = document.getElementById('quiz-options');
+    box.innerHTML = '';
+    q.shuffledOptions.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.textContent = opt;
+      btn.style.cssText = 'background:#262626;color:#fff;border:1px solid #444;padding:12px 14px;border-radius:8px;text-align:left;cursor:pointer;font-size:15px;';
+      btn.onclick = () => answerQuestion(i, btn);
+      box.appendChild(btn);
+    });
+  }
+
+  function answerQuestion(choice, btn) {
+    const q = quizQuestions[quizIndex];
+    const buttons = document.getElementById('quiz-options').querySelectorAll('button');
+    buttons.forEach(b => b.disabled = true);
+    const fb = document.getElementById('quiz-feedback');
+    if (choice === q.shuffledAnswer) {
+      quizScore++;
+      btn.style.background = '#1a5c2a'; btn.style.borderColor = '#2ecc71';
+      fb.style.background = '#1a5c2a'; fb.style.color = '#fff';
+      fb.innerHTML = '<strong>✅ Correct!</strong><br>' + q.explanation;
+    } else {
+      btn.style.background = '#7a1f1f'; btn.style.borderColor = '#e74c3c';
+      buttons[q.shuffledAnswer].style.background = '#1a5c2a'; buttons[q.shuffledAnswer].style.borderColor = '#2ecc71';
+      fb.style.background = '#3a2a00'; fb.style.color = '#ffe9a8';
+      fb.innerHTML = '<strong>❌ Not quite.</strong><br>' + q.explanation;
+    }
+    fb.style.display = 'block';
+    document.getElementById('quiz-score-badge').textContent = 'Score: ' + quizScore + ' / 10';
+    if (quizIndex < 9) {
+      document.getElementById('quiz-next-btn').style.display = 'inline-block';
+    } else {
+      finishQuiz();
+    }
+  }
+
+  function finishQuiz() {
+    document.getElementById('quiz-question').textContent = '🎉 Round Complete! You scored ' + quizScore + ' / 10 — ' + (quizScore >= 8 ? 'Odogwu! True Otu Igbo Master.' : quizScore >= 5 ? 'Well done! Keep learning Omenala.' : 'Good start! Read the Omenala Library and try again.');
+    document.getElementById('quiz-progress').textContent = 'Round Complete';
+    document.getElementById('quiz-options').innerHTML = '';
+    document.getElementById('quiz-restart-btn').style.display = 'inline-block';
+    const share = document.getElementById('quiz-share-btn');
+    const text = encodeURIComponent('I scored ' + quizScore + '/10 on the Otu Igbo Knowledge Test! Test your Igbo knowledge at omenalaweb3.com — Ofo na Ogu!');
+    share.href = 'https://x.com/intent/tweet?text=' + text;
+    share.style.display = 'inline-block';
+  }
+
+  document.getElementById('quiz-next-btn').onclick = () => { quizIndex++; showQuestion(); };
+  document.getElementById('quiz-restart-btn').onclick = startQuiz;
+  startQuiz();
+</script>
   <!-- ARTICLE 1: WHAT IS OMENALA -->
 <section style="max-width:900px;margin:40px auto;padding:30px 22px;background:#111111;border:1px solid #C9A227;border-radius:16px;color:#f5f5f5;font-family:Arial,sans-serif;line-height:1.8;">
   <p style="color:#C9A227;font-size:13px;letter-spacing:2px;margin:0;">OMENALA WEB3 • IGBO CULTURE</p>
