@@ -1,36 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://omenalaweb3.com/</loc></url>
-  <url><loc>https://omenalaweb3.com/iri-ji.html</loc></url>
-  <url><loc>https://omenalaweb3.com/igu-aha.html</loc></url>
-  <url><loc>https://omenalaweb3.com/igba-nkwu.html</loc></url>
-  <url><loc>https://omenalaweb3.com/about.html</loc></url>
-  <url><loc>https://omenalaweb3.com/contact.html</loc></url>
-  <url><loc>https://omenalaweb3.com/privacy.html</loc></url>
-  <url><loc>https://omenalaweb3.com/ekumeku-war.html</loc></url>
-  <url><loc>https://omenalaweb3.com/ibini-ukpabi.html</loc></url>
-  <url><loc>https://omenalaweb3.com/igbo-governance.html</loc></url>
-  <url><loc>https://omenalaweb3.com/60-proverbs.html</loc></url>
-  <url><loc>https://omenalaweb3.com/igbo-ukwu-bronze.html</loc></url>
-  <url><loc>https://omenalaweb3.com/nsibidi-writing.html</loc></url>
-  <url><loc>https://omenalaweb3.com/promo.html</loc></url>
-    <url><loc>https://omenalaweb3.com/nsude-pyramids.html</loc></url>
-  <url><loc>https://omenalaweb3.com/enugu-coal.html</loc></url>
-    <url><loc>https://omenalaweb3.com/chi.html</loc></url>
-  <url><loc>https://omenalaweb3.com/igbo-enwe-eze.html</loc></url>
-  <url><loc>https://omenalaweb3.com/iwa-oji.html</loc></url>
-    <url><loc>https://omenalaweb3.com/ikenga.html</loc></url>
-  <url><loc>https://omenalaweb3.com/nzu.html</loc></url>
-  <url><loc>https://omenalaweb3.com/ekpe-okonko.html</loc></url>
-  <url><loc>https://omenalaweb3.com/igbo-architecture.html</loc></url>
-  <url><loc>https://omenalaweb3.com/igu-aro.html</loc></url>
-  <url><loc>https://omenalaweb3.com/uli-art.html</loc></url>
-  <url><loc>https://omenalaweb3.com/nri-kingdom.html</loc></url>
-  <url><loc>https://omenalaweb3.com/ikwa-ozu.html</loc></url>
-  <url><loc>https://omenalaweb3.com/nze-ozo.html</loc></url>
-    <url><loc>https://omenalaweb3.com/igbo-yam.html</loc></url>
-    <url><loc>https://omenalaweb3.com/ekwensu.html</loc></url>
-    <url><loc>https://omenalaweb3.com/amadioha.html</loc></url>
-    <url><loc>https://omenalaweb3.com/chukwu.html</loc></url>
-  <url><loc>https://omenalaweb3.com/ala.html</loc></url>
+  <url><loc>https://omenalaweb3.com/</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://omenalaweb3.com/about.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/contact.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/privacy.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/promo.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+
+  <!-- CORE CULTURE -->
+  <url><loc>https://omenalaweb3.com/iri-ji.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://omenalaweb3.com/igu-aha.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://omenalaweb3.com/igba-nkwu.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://omenalaweb3.com/ekumeku-war.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/ibini-ukpabi.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/igbo-governance.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/60-proverbs.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/igbo-ukwu-bronze.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://omenalaweb3.com/nsibidi-writing.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+
+  <!-- FOOD, LANDING & LANDMARKS -->
+  <url><loc>https://omenalaweb3.com/igbo-food.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://omenalaweb3.com/igbo-landing.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/nsude-pyramids.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/enugu-coal.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+
+  <!-- RITES & TITLES -->
+  <url><loc>https://omenalaweb3.com/chi.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://omenalaweb3.com/igbo-enwe-eze.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/iwa-oji.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/ikenga.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/nzu.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/ekpe-okonko.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/igbo-architecture.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/igu-aro.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/uli-art.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/nri-kingdom.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/ikwa-ozu.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/nze-ozo.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/igbo-yam.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+
+  <!-- COSMOLOGY & PANTHEON -->
+  <url><loc>https://omenalaweb3.com/ekwensu.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/amadioha.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/agwu.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/osimiri-uhamiri.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/chukwu.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omenalaweb3.com/ala.html</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
