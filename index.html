@@ -676,6 +676,71 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
   </a>
 </div>
 </div>
+  <!-- IGBO COSMOLOGY & PANTHEON EXPLORER - TOP VERSION -->
+<div style="background:#17140d;border:1px solid #d4af37;border-radius:12px;padding:24px;margin:25px auto;max-width:760px;">
+  <h2 style="color:#d4af37;margin-top:0;">How Igbo Cosmology Works</h2>
+  <p style="line-height:1.7;">At the center of Omenala is <b>Chukwu (Chineke)</b>, the Supreme Creator of all things. Beneath Chukwu stand the great natural forces (Alusi) that keep the universe in balance: <b>Ala</b> (Earth &amp; Morality), <b>Amadioha</b> (Sky, Thunder &amp; Justice), <b>Ekwensu</b> (War, Strategy &amp; Trade), <b>Agwu</b> (Knowledge, Healing &amp; Divination), and <b>Osimiri / Uhamiri</b> (Water, Peace &amp; Prosperity). Together with <b>Chi</b> (your personal spirit) and <b>Ndi Ichie</b> (honoured ancestors), they form the complete spiritual architecture of Ndi Igbo.</p>
+</div>
+
+<div id="omenala-pantheon" style="background:#141414;color:#fff;padding:24px;border-radius:12px;border:1px solid #d4af37;max-width:760px;margin:25px auto;">
+  <p style="color:#d4af37;font-weight:bold;letter-spacing:1px;margin:0;">OMENALA COSMOLOGY • SPIRITUAL ARCHITECTURE</p>
+  <h2 style="color:#fff;margin:10px 0;">✨ Explore the Igbo Pantheon &amp; Cosmic Forces</h2>
+  <p style="color:#ccc;margin:0 0 16px 0;">Tap any force below to discover its domain, sacred symbols, market day alignment, and ancestral role.</p>
+  <div id="pantheon-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;"></div>
+  <div id="pantheon-card" style="background:#1e1c16;padding:18px;border-radius:8px;border:1px solid #4a3d18;">
+    <small id="p-category" style="background:#d4af37;color:#000;padding:4px 10px;border-radius:20px;font-weight:bold;"></small>
+    <h3 id="p-title" style="margin:12px 0 6px 0;color:#fff;"></h3>
+    <p id="p-role" style="margin:0 0 10px 0;font-style:italic;color:#d4af37;"></p>
+    <p id="p-desc" style="margin:0 0 10px 0;line-height:1.6;color:#eee;"></p>
+    <p style="margin:0 0 6px 0;"><b>Market Day Alignment:</b> <span id="p-market"></span></p>
+    <p style="margin:0 0 6px 0;"><b>Sacred Symbols:</b> <span id="p-symbols"></span></p>
+    <p style="margin:0 0 14px 0;"><b>Core Principle:</b> <span id="p-proverb"></span></p>
+    <a id="p-article-link" href="chukwu.html" style="color:#d4af37;font-weight:bold;">📖 Read Full Article →</a>
+  </div>
+</div>
+
+<script>
+  const IGBO_PANTHEON = [
+    { id: "chukwu", icon: "☀️", label: "Chukwu", category: "SUPREME CREATOR", title: "Chukwu (Chineke)", role: "The Supreme Creator & Source of All Life", desc: "Chukwu is the Almighty Creator who fashioned the universe, assigned every soul its personal Chi, and established Omenala. All natural deities (Alusi) and ancestors serve under Chukwu's divine order.", market: "All Days • Above All Elements", symbols: "The Sun (Anyanwu), Sky, Ofo Staff", proverb: "Chukwu nwe ndu — God owns all life.", article: "chukwu.html" },
+    { id: "ala", icon: "🌍", label: "Ala", category: "MOTHER EARTH", title: "Ala", role: "Mother Earth & Custodian of Law", desc: "Ala governs soil fertility, morality, and Omenala justice. She receives the dead, punishes abomination (Nso Ala), and blesses the righteous with children and harvest.", market: "Afo (Earth)", symbols: "Python, Nzu, Mbari", proverb: "Ala anaghi aju onye na-aga n'ihu — Earth does not reject one who moves forward.", article: "ala.html" },
+    { id: "amadioha", icon: "⚡", label: "Amadioha", category: "THUNDER & JUSTICE", title: "Amadioha", role: "Deity of Thunder & Cosmic Justice", desc: "Amadioha brings life-giving rain and strikes down oath-breakers with lightning. He is the enforcer of truth and the protector of the innocent.", market: "Eke (Fire)", symbols: "Lightning, White Ram", proverb: "Amadioha anaghi egbu onye aka di ocha — Amadioha does not kill the innocent.", article: "amadioha.html" },
+    { id: "ekwensu", icon: "⚔️", label: "Ekwensu", category: "WAR & STRATEGY", title: "Ekwensu", role: "Deity of War, Strategy & Trade", desc: "Ekwensu protects warriors in battle and guides sharp trade bargains. He rewards courage, clever strategy, and honest hustle.", market: "Eke / Nkwo", symbols: "Spear, Market Shield", proverb: "Onye ajuru aju anaghi aju onwe ya — He who is rejected has not rejected himself.", article: "ekwensu.html" },
+    { id: "agwu", icon: "🌿", label: "Agwu", category: "WISDOM & HEALING", title: "Agwu", role: "Deity of Wisdom, Afa & Healing", desc: "Agwu is patron of Dibia healers, diviners, inventors, and artists. He gives deep knowledge through Afa divination and healing herbs.", market: "Orie / Afo", symbols: "Afa Cowries, Herbs", proverb: "Onye kwe, chi ya ekwe — When a person agrees, his chi agrees.", article: "agwu.html" },
+    { id: "osimiri", icon: "🌊", label: "Osimiri & Uhamiri", category: "SACRED WATERS", title: "Osimiri / Uhamiri", role: "Sacred Waters, Peace & Prosperity", desc: "Osimiri governs rivers, Oguta Lake (Uhamiri), purification, and wealth. She brings peace, fertility, and prosperity to those who honour clean water.", market: "Orie (Water)", symbols: "Clean Water, Akwa Ocha", proverb: "Mmiri bu ndu — Water is life.", article: "osimiri-uhamiri.html" },
+    { id: "chi", icon: "✨", label: "Chi", category: "PERSONAL SPIRIT", title: "Chi", role: "Personal Spirit & Destiny", desc: "Chi is your inner divine spark guiding effort and character. When you agree with your Chi, doors open. When you fight your Chi, nothing moves.", market: "Birth Market Day", symbols: "Ikenga, Igbo Name", proverb: "Onye kwe, chi ya ekwe — When you agree, your Chi agrees.", article: "chi.html" },
+    { id: "ndi-ichie", icon: "👑", label: "Ndi Ichie", category: "HONOURED ANCESTORS", title: "Ndi Ichie", role: "Honoured Ancestors & Spiritual Guardians", desc: "Ndi Ichie are righteous elders in Ala Mmuo who guard family lineage. They carry prayers to Chukwu, protect land and family, and enforce morality.", market: "Morning Obi Libation", symbols: "Ofo, Oji", proverb: "Our ancestors are not dead; they are watching.", article: "ndi-ichie.html" }
+  ];
+
+  const tabsWrap = document.getElementById("pantheon-tabs");
+  function selectPantheon(id) {
+    const item = IGBO_PANTHEON.find(function(x){ return x.id === id; });
+    if (!item) return;
+    document.getElementById("p-category").innerText = item.category;
+    document.getElementById("p-title").innerText = item.icon + " " + item.title;
+    document.getElementById("p-role").innerText = item.role;
+    document.getElementById("p-desc").innerText = item.desc;
+    document.getElementById("p-market").innerText = item.market;
+    document.getElementById("p-symbols").innerText = item.symbols;
+    document.getElementById("p-proverb").innerText = item.proverb;
+    document.getElementById("p-article-link").href = item.article;
+    Array.prototype.forEach.call(tabsWrap.children, function(b){
+      var active = b.getAttribute("data-id") === id;
+      b.style.background = active ? "#d4af37" : "#222";
+      b.style.color = active ? "#000" : "#fff";
+    });
+  }
+
+  IGBO_PANTHEON.forEach(function(item){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.setAttribute("data-id", item.id);
+    btn.innerText = item.icon + " " + item.label;
+    btn.style.cssText = "padding:8px 12px;border-radius:6px;border:1px solid #555;cursor:pointer;font-weight:bold;";
+    btn.onclick = function(){ selectPantheon(item.id); };
+    tabsWrap.appendChild(btn);
+  });
+  selectPantheon("chukwu");
+</script>
   <!-- OMENALA FILTERABLE & COLLAPSIBLE ARTICLES HUB - ADJUSTED -->
 <div id="omenala-articles-hub" style="max-width: 800px; margin: 40px auto; padding: 20px; background: #121212; border: 1px solid #d4af37; border-radius: 12px; font-family: system-ui, -apple-system, sans-serif; color: #f5f5f5;">
   <div style="text-align: center; margin-bottom: 20px;">
@@ -694,85 +759,6 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
   <div id="articles-accordion" style="display: flex; flex-direction: column; gap: 10px;">
 
     <details class="omenala-article-item"open><data-category="culture">
-      <!-- IGBO COSMOLOGY PANTHEON OVERVIEW -->
-<div style="background: #17140d; border: 1px solid #d4af37; border-radius: 12px; padding: 22px 24px; max-width: 820px; margin: 22px auto; line-height: 1.75;">
-  <h3 style="color: #d4af37; margin-top: 0; font-size: 20px;">How Igbo Cosmology Works</h3>
-  <p style="color: #f0f0f0; margin-bottom: 0; font-size: 15px;">
-    At the center of Omenala is <strong style="color: #d4af37;">Chukwu (Chineke)</strong>, the Supreme Creator of all things. Beneath Chukwu stand the great natural forces (Alusi) that keep the universe in balance: <strong>Ala</strong> (Earth &amp; Morality), <a href="amadioha.html" style="color: #d4af37; font-weight: bold;">Amadioha</a> (Sky, Thunder &amp; Justice), <a href="ekwensu.html" style="color: #d4af37; font-weight: bold;">Ekwensu</a> (War, Strategy &amp; Trade), <strong>Agwu</strong> (Knowledge, Healing &amp; Divination), and <strong>Osimiri / Uhamiri</strong> (Water, Peace &amp; Prosperity). Together with <a href="chi.html" style="color: #d4af37; font-weight: bold;">Chi</a> (your personal spirit) and <strong>Ndi Ichie</strong> (honoured ancestors), they form the complete spiritual architecture of Ndi Igbo.
-  </p>
-</div>
-      <!-- IGBO COSMOLOGY & PANTHEON EXPLORER -->
-<div id="omenala-pantheon" style="background: #141414; color: #fff; padding: 28px; border-radius: 14px; border: 1px solid #d4af37; max-width: 750px; margin: 30px auto; font-family: sans-serif;">
-  <div style="text-align: center; margin-bottom: 20px;">
-    <span style="color: #d4af37; font-weight: bold; font-size: 0.85em; letter-spacing: 1px;">OMENALA COSMOLOGY • SPIRITUAL ARCHITECTURE</span>
-    <h2 style="margin: 6px 0; color: #fff;">✨ Explore the Igbo Pantheon &amp; Cosmic Forces</h2>
-    <p style="color: #bbb; font-size: 0.92em; margin: 0;">Tap any force below to discover its domain, sacred symbols, market day alignment, and ancestral role.</p>
-  </div>
-  <div id="pantheon-tabs" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px;"></div>
-  <div id="pantheon-card" style="background: #1d1b16; border: 1px solid #4a3d18; border-radius: 12px; padding: 22px;">
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #332c18; padding-bottom: 14px; margin-bottom: 14px;">
-      <div>
-        <span id="p-category" style="background: #d4af37; color: #000; font-weight: bold; font-size: 0.75em; padding: 3px 8px; border-radius: 4px; text-transform: uppercase;">Supreme Creator</span>
-        <h3 id="p-name" style="margin: 8px 0 2px 0; color: #fff; font-size: 1.4em;">Chukwu (Chineke)</h3>
-        <p id="p-title" style="margin: 0; color: #d4af37; font-size: 0.92em; font-style: italic;">The Supreme Creator &amp; Source of All Life</p>
-      </div>
-      <div style="text-align: right;">
-        <span style="display: block; font-size: 0.78em; color: #999;">Market Day Alignment</span>
-        <strong id="p-market" style="color: #fff; font-size: 0.95em;">All Days • Head of Creation</strong>
-      </div>
-    </div>
-    <p id="p-desc" style="color: #e5e5e5; line-height: 1.6; font-size: 0.96em; margin-top: 0;"></p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; background: #141414; padding: 14px; border-radius: 8px;">
-      <div><span style="color: #999; font-size: 0.8em; display: block;">Sacred Symbols</span><strong id="p-symbols" style="color: #d4af37; font-size: 0.9em;"></strong></div>
-      <div><span style="color: #999; font-size: 0.8em; display: block;">Core Principle</span><strong id="p-proverb" style="color: #fff; font-size: 0.9em;"></strong></div>
-    </div>
-    <div style="margin-top: 16px; text-align: center;">
-      <a id="p-article-link" href="#" style="display: none; background: #d4af37; color: #000; font-weight: bold; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-size: 14px;">Read Full Article →</a>
-    </div>
-  </div>
-</div>
-
-<script>
-  const IGBO_PANTHEON = [
-    { id: "chukwu", icon: "☀️", label: "Chukwu", category: "Supreme Creator", name: "Chukwu (Chineke)", title: "The Supreme Creator & Source of All Life", market: "All Days • Above All Elements", desc: "Chukwu is the Almighty Creator who fashioned the universe, assigned every soul its personal Chi, and established Omenala. All natural deities (Alusi) and ancestors serve under Chukwu's divine order.", symbols: "The Sun (Anyanwu), Sky, Ofo Staff", proverb: "Chukwu nwe ndu — God owns all life.", article: "" },
-    { id: "ala", icon: "🌍", label: "Ala", category: "Alusi • Earth & Law", name: "Ala (Ani)", title: "Mother Earth, Morality & Custodian of Omenala", market: "🌍 Afo (Earth • Wisdom)", desc: "Ala is the most revered deity in daily Igbo life. She governs fertility of the soil, moral law, justice, and receives the departed into the earth. Breaking sacred law is called Nso Ala (abomination against the Earth).", symbols: "Sacred Earth, Mbari Houses, Python (Eke), Nzu", proverb: "Ala anaghi aju onye na-aga n'ihu — Earth supports those who move forward.", article: "" },
-    { id: "amadioha", icon: "⚡", label: "Amadioha", category: "Alusi • Sky & Justice", name: "Amadioha (Kamalu)", title: "Deity of Thunder, Lightning & Swift Cosmic Justice", market: "🔥 Eke (Fire • Creation)", desc: "Ruling the sky in harmony with Ala below, Amadioha brings life-giving rain for harvests and strikes down oath-breakers and hidden wrongdoers with swift justice.", symbols: "Thunder & Lightning, White Ram (Ebule), Red Cloth", proverb: "Truth has nothing to fear from lightning.", article: "amadioha.html" },
-    { id: "ekwensu", icon: "⚔️", label: "Ekwensu", category: "Alusi • War & Strategy", name: "Ekwensu", title: "Deity of War, Tactical Genius & Trade Negotiation", market: "🔥 Eke / 🌬 Nkwo (Action & Trade)", desc: "Misunderstood through colonial mistranslation, Ekwensu was revered by our ancestors as a fierce protector in battle, master of sharp intellect, and patron of successful trade negotiations.", symbols: "Warrior Spear, Ofo of Courage, Market Shield", proverb: "Sharp strategy protects peaceful communities.", article: "ekwensu.html" },
-    { id: "agwu", icon: "🌿", label: "Agwu", category: "Alusi • Wisdom & Healing", name: "Agwu (Agwu Nsi)", title: "Deity of Knowledge, Divination (Afa) & Herbal Healing", market: "💧 Orie / 🌍 Afo (Insight)", desc: "Agwu is the patron spirit of Dibia (healers and diviners), artists, inventors, and deep thinkers. Agwu unlocks prophetic insight, medicinal knowledge, and creative brilliance.", symbols: "Afa Cowries, Medicinal Herbs (Ogwu), Ofo", proverb: "True wisdom heals and builds the community.", article: "agwu.html" },
-    { id: "osimiri", icon: "🌊", label: "Osimiri & Uhamiri", category: "Alusi • Sacred Waters", name: "Osimiri & Uhamiri", title: "Deities of Rivers, Oguta Lake, Peace & Prosperity", market: "💧 Orie (Water • Community)", desc: "Representing the great rivers and sacred waters of Igboland, Osimiri and Uhamiri govern commerce, beauty, emotional healing, purification, and abundance.", symbols: "Clean Water, White Chalk (Nzu), Akwa Ocha", proverb: "Mmiri bu ndu — Water is life.", article: "osimiri-uhamiri.html" },
-    { id: "chi", icon: "✨", label: "Chi", category: "Personal Destiny", name: "Chi", title: "Your Personal Spirit & Divine Spark of Destiny", market: "Aligned With Your Birth Market Day", desc: "Every person is born with a personal Chi assigned by Chukwu to guide their life path. Your Chi works in partnership with your effort, character, and clean hands.", symbols: "Ikenga, Personal Name (Aha Bu Chi)", proverb: "Onye kwe, chi ya ekwe — When you agree, your Chi agrees.", article: "chi.html" },
-    { id: "ndi-ichie", icon: "👑", label: "Ndi Ichie", category: "Ancestral Council", name: "Ndi Ichie", title: "Honoured Ancestors & Spiritual Guardians of Lineage", market: "Honoured Every Morning in the Obi", desc: "Righteous elders who lived with integrity and received dignified Ikwa Ozu burial rites join Ndi Ichie in Ala Mmuo to protect family land, bless descendants, and intercede before Chukwu.", symbols: "Ofo Staff, Oji (Kola Nut), Palm Wine Libation", proverb: "Aku rue ulo — Build wealth and honour that reaches home.", article: "ndi-ichie.html" }
-  ];
-
-  const tabsContainer = document.getElementById("pantheon-tabs");
-  function selectPantheon(id) {
-    const item = IGBO_PANTHEON.find((p) => p.id === id);
-    if (!item) return;
-    document.getElementById("p-category").innerText = item.category;
-    document.getElementById("p-name").innerText = item.icon + " " + item.name;
-    document.getElementById("p-title").innerText = item.title;
-    document.getElementById("p-market").innerText = item.market;
-    document.getElementById("p-desc").innerText = item.desc;
-    document.getElementById("p-symbols").innerText = item.symbols;
-    document.getElementById("p-proverb").innerText = item.proverb;
-    const link = document.getElementById("p-article-link");
-    if (item.article) { link.href = item.article; link.style.display = "inline-block"; } else { link.style.display = "none"; }
-    document.querySelectorAll(".pantheon-tab-btn").forEach((btn) => {
-      if (btn.dataset.id === id) { btn.style.background = "#d4af37"; btn.style.color = "#000"; btn.style.borderColor = "#d4af37"; }
-      else { btn.style.background = "#222"; btn.style.color = "#fff"; btn.style.borderColor = "#444"; }
-    });
-  }
-  IGBO_PANTHEON.forEach((item) => {
-    const btn = document.createElement("button");
-    btn.className = "pantheon-tab-btn";
-    btn.dataset.id = item.id;
-    btn.innerText = item.icon + " " + item.label;
-    btn.style.cssText = "padding: 9px 14px; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff; font-weight: bold; cursor: pointer; font-size: 0.88em;";
-    btn.onclick = () => selectPantheon(item.id);
-    tabsContainer.appendChild(btn);
-  });
-  selectPantheon("chukwu");
-</script>
       <!-- OMENALA LIBRARY — ALL FULL GUIDES IN ONE BLOCK -->
 <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 22px auto; max-width: 820px;">
   <a href="iri-ji.html" style="background: #1a1a1a; border: 1px solid #d4af37; color: #d4af37; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px;">🍠 Iri Ji (New Yam Festival) →</a>
