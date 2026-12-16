@@ -57,56 +57,69 @@ input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px
 </style>
 </head>
 <body>
-<!-- OMENALA STICKY NAVBAR - 4 NEW GAMES + 23 LEGENDS ADDED -->
+<!-- ADSENSE-READY TOP NAVIGATION BAR - FIXED - WITH ALL GAMES -->
+<header style="background:#0f0f0f;border-bottom:1px solid #d4af37;position:sticky;top:0;z-index:1000;font-family:sans-serif;">
+  <div style="max-width:1150px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <a href="/" style="text-decoration:none;color:#fff;">
+      <span style="font-weight:bold;font-size:1.15em;color:#d4af37;letter-spacing:1px;display:block;line-height:1.1;">OMENALA</span>
+      <span style="font-size:0.7em;color:#aaa;">Igbo Culture &amp; Heritage</span>
+    </a>
+    <button id="mobile-nav-btn" aria-label="Toggle Menu" style="display:none;background:transparent;border:1px solid #d4af37;color:#d4af37;padding:6px 12px;border-radius:6px;font-size:1.1em;cursor:pointer;">☰ Menu</button>
+    <nav id="main-nav-links" style="display:flex;align-items:center;flex-wrap:wrap;gap:18px;font-size:0.92em;">
+      <a href="/" style="color:#fff;text-decoration:none;font-weight:600;">Home</a>
+      <div class="nav-dropdown" style="position:relative;display:inline-block;">
+        <a href="/#omenala-articles-hub" style="color:#fff;text-decoration:none;font-weight:600;">Igbo Culture ▾</a>
+        <div class="dropdown-content" style="display:none;position:absolute;background:#181818;min-width:220px;border:1px solid #d4af37;border-radius:8px;padding:8px 0;z-index:1001;top:100%;left:0;">
+          <a href="ndi-ichie.html" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">👑 Ndi Ichie - Honoured Ancestors</a>
+          <a href="chukwu.html" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">☀️ Chukwu - Supreme Creator</a>
+          <a href="ala.html" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">🌍 Ala - Mother Earth</a>
+          <a href="amadioha.html" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">⚡ Amadioha - Thunder &amp; Justice</a>
+          <a href="nsibidi-writing.html" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">✍️ Nsibidi Ancient Writing</a>
+          <a href="60-proverbs.html" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">📖 60 Proverbs of Ndi Igbo</a>
+          <a href="/#omenala-articles-hub" style="display:block;padding:9px 16px;color:#d4af37;font-weight:bold;text-decoration:none;border-top:1px solid #333;">View All 33 Guides →</a>
+        </div>
+      </div>
+      <div class="nav-dropdown" style="position:relative;display:inline-block;">
+        <a href="/#omenala-quiz-container" style="color:#fff;text-decoration:none;font-weight:600;">Games ▾</a>
+        <div class="dropdown-content" style="display:none;position:absolute;background:#181818;min-width:220px;border:1px solid #d4af37;border-radius:8px;padding:8px 0;z-index:1001;top:100%;left:0;">
+          <a href="#omenala-calendar-widget" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">📅 Market Calendar</a>
+          <a href="#omenala-hall-of-fame" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">🏆 Hall of Fame</a>
+          <a href="#omenala-daily-oracle" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">🔮 Daily Oracle</a>
+          <a href="#omenala-cowrie-cast" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">🐚 Cowrie Cast</a>
+          <a href="#omenala-iwa-oji" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">🌰 Iwa Oji</a>
+          <a href="#omenala-ekele-builder" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">🏠 Ekele Builder</a>
+          <a href="#omenala-ilu-game" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">🎲 Ilu Game</a>
+          <a href="#omenala-old-money-game" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">💰 Old Money Game</a>
+          <a href="#omenala-quiz-container" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">🧠 Igbo Quiz</a>
+          <a href="#omenala-name-finder" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">👶 Name Finder</a>
+          <a href="#omenala-soundboard" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">🥁 Soundboard</a>
+          <a href="#omenala-obi-guestbook" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">📖 Obi Guestbook</a>
+          <a href="#omenala-wallet-checker" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">👛 Wallet Checker</a>
+          <a href="#token-info" style="display:block;padding:9px 16px;color:#eee;text-decoration:none;">🪙 Token Info</a>
+        </div>
+      </div>
+      <a href="/#omenala-pantheon" style="color:#fff;text-decoration:none;font-weight:600;">Pantheon</a>
+      <a href="/#collections" style="color:#fff;text-decoration:none;font-weight:600;">Collections</a>
+      <a href="#footer" style="color:#ccc;text-decoration:none;">About</a>
+      <a href="#footer" style="color:#ccc;text-decoration:none;">Contact</a>
+      <a href="#footer" style="color:#ccc;text-decoration:none;">Privacy Policy</a>
+    </nav>
+  </div>
+</header>
 <style>
-  #omenala-navbar { position: sticky; top: 0; z-index: 9999; background: #0d0d0d; border-bottom: 2px solid #d4af37; }
-  .omenala-nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: flex-end; padding: 10px 16px; }
-  .omenala-menu-toggle { background: #d4af37; color: #121212; border: none; padding: 8px 14px; border-radius: 8px; font-size: 20px; font-weight: bold; cursor: pointer; }
-  .omenala-nav-links { display: none; list-style: none; margin: 0; padding: 0 16px 14px; background: #0d0d0d; }
-  .omenala-nav-links.omenala-open { display: block; }
-  .omenala-nav-links li { border-bottom: 1px solid #222; }
-  .omenala-nav-links li a { display: block; color: #f5f5f5; text-decoration: none; padding: 12px 4px; font-size: 15px; }
-  .omenala-nav-links li a:hover { color: #d4af37; }
-  .omenala-mint-cta { color: #121212 !important; background: #d4af37; border-radius: 8px; text-align: center; font-weight: bold; margin-top: 10px; }
-  @media (min-width: 900px) {
-    .omenala-menu-toggle { display: none; }
-    .omenala-nav-links { display: flex !important; flex-wrap: wrap; gap: 4px; padding: 0 16px 10px; }
-    .omenala-nav-links li { border-bottom: none; }
-    .omenala-nav-links li a { padding: 8px 10px; }
+  .nav-dropdown:hover .dropdown-content{ display:block !important; }
+  .dropdown-content a:hover{ background:#292414;color:#d4af37 !important; }
+  @media (max-width:820px){
+    #mobile-nav-btn{ display:inline-block !important; }
+    #main-nav-links{ display:none !important;flex-direction:column;align-items:flex-start !important;width:100%;padding-top:12px;border-top:1px solid #262626; }
+    #main-nav-links.open{ display:flex !important; }
+    .dropdown-content{ position:static !important;border:none !important;background:#141414 !important;padding-left:12px !important; }
   }
 </style>
-
-<nav id="omenala-navbar">
-  <div class="omenala-nav-inner">
-    <button class="omenala-menu-toggle" onclick="toggleOmenalaMenu()" aria-label="Toggle Menu">☰</button>
-  </div>
-  <ul class="omenala-nav-links" id="omenala-nav-menu">
-    <li><a href="#omenala-calendar-widget" onclick="closeOmenalaMenu()">📅 Calendar</a></li>
-    <li><a href="#omenala-hall-of-fame" onclick="closeOmenalaMenu()">⭐ Hall of Fame — 21 Legends</a></li>
-    <li><a href="#omenala-daily-oracle" onclick="closeOmenalaMenu()">✨ Daily Oracle</a></li>
-    <li><a href="#omenala-cowrie-cast" onclick="closeOmenalaMenu()">🐚 Cowrie Cast</a></li>
-    <li><a href="#collections" onclick="closeOmenalaMenu()">🏛 Collections</a></li>
-    <li><a href="#omenala-iwa-oji" onclick="closeOmenalaMenu()">Iwa Oji</a></li>
-    <li><a href="#omenala-ekele-builder" onclick="closeOmenalaMenu()">🌅 Ekele</a></li>
-    <li><a href="#omenala-ilu-game" onclick="closeOmenalaMenu()">🗣 Ilu Game</a></li>
-    <li><a href="#omenala-old-money-game" onclick="closeOmenalaMenu()">💰 Old Money</a></li>
-    <li><a href="#omenala-quiz-container" onclick="closeOmenalaMenu()">🧠 Quiz</a></li>
-    <li><a href="#omenala-name-finder" onclick="closeOmenalaMenu()">🪪 Name Card</a></li>
-    <li><a href="#omenala-soundboard" onclick="closeOmenalaMenu()">🎶 Soundboard</a></li>
-    <li><a href="#omenala-obi-guestbook" onclick="closeOmenalaMenu()">🏛 Digital Obi</a></li>
-    <li><a href="#omenala-wallet-checker" onclick="closeOmenalaMenu()">🛡 Badge Checker</a></li>
-    <li><a href="#token-info" onclick="closeOmenalaMenu()">🪙 $OMENALA</a></li>
-    <li><a href="#collections" class="omenala-mint-cta" onclick="closeOmenalaMenu()">🔥 MINT (0.7 SOL)</a></li>
-  </ul>
-</nav>
-
 <script>
-  function toggleOmenalaMenu() {
-    document.getElementById("omenala-nav-menu").classList.toggle("omenala-open");
-  }
-  function closeOmenalaMenu() {
-    document.getElementById("omenala-nav-menu").classList.remove("omenala-open");
-  }
+  document.getElementById("mobile-nav-btn").addEventListener("click", function(){
+    document.getElementById("main-nav-links").classList.toggle("open");
+  });
 </script>
   <!-- 2. INTERACTIVE FULL-MONTH IGBO MARKET DAY CALENDAR -->
 <div id="omenala-calendar-widget" style="max-width: 720px; margin: 30px auto; background: #121212; border: 1px solid #d4af37; border-radius: 12px; padding: 25px; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif;">
