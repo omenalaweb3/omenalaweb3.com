@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://omenalaweb3.com/sitemap.xml
+Sitemap: https://www.omenalaweb3.com/sitemap.xml
